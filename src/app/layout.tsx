@@ -23,10 +23,9 @@ const thezore = localFont({
   variable: "--font-thezore"
 })
 
-// TODO: Add description
 export const metadata: Metadata = {
-  title: "ECHOHACK 2027",
-  description: "PLACEHOLDER!!!",
+  title: "ECHO-HACK 2027",
+  description: "ECHO-HACK is a hardware hackathon hosted by ECHO, the IEEE Computer Society Chapter at The University of Texas at Arlington. It is welcome to all university students in DFW and beyond who range in experience from absolute beginner to hardware master.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
