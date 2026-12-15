@@ -47,8 +47,8 @@ export default function RegisterPage() {
 
         const { error } = await supabase.auth.signUp({
             email, password,
-            options: {
-                emailRedirectTo: '${window.location.origin}/dashboard',
+            options: { //TODO: Fix the redirect
+                emailRedirectTo: `${origin}/dashboard`,
             },
         });
         if (error) {
