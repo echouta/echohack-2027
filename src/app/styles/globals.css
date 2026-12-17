@@ -1,27 +1,56 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #1F1F1F;
-  --foreground: #FFFFFF;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
+  /* Color guide from marketing */
   --color-deep-red: #F84535;
-  --color-deep-red-alt: #F5473C;
-  --color-gray-blue: #ADC5Cf;
+  --color-gray-blue: #ADC5CF;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
 
-  --color-dark-putple: #57526F;
+  /* Extra colors picked up from the prototype and slides */
+  --color-heading: var(--color-white);
+  --color-subtitle: #7C9097;
+  --color-background: #1F1F1F;
+
+  --color-deep-red-alt: #F5473D;
+  --color-deep-blue: #45A1FF;
+  --color-deep-green: #22C55E;
+
+  --color-dark-purple: #57526F;
   --color-bright-yellow: #FFBC4D;
   --color-silver: #C0C0C0;
   --color-terracota-brown: #C07F54;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-craze: var(--font-craze), monospace;
-  --font-thezore: var(--font-thezore);
+  --color-baby-blue: #97EEFF;
+
+  /* Extra colors derived for website specific cases */
+  --color-black-alt: #18181B;
+  --color-white-alt: #f4f4f5;
+
+  /* General */
+  --foreground: #FFFFFF;
+  --background: #1F1F1F;
+  --foreground-alt: var(--color-black-alt);
+  --background-alt: var(--color-white-alt);
+
+  --accent: var(--color-deep-red);
+
+  /* Shared semantic colors */
+  --surface: #292929;
+  --surface-raised: #353535;
+  --border: var(--color-silver);
+  --muted: var(--color-gray-blue);
+  --overlay: rgb(0 0 0 / 80%);
+  --shadow-accent: var(--color-deep-red);
+  --button-background: #000000;
+  --button-foreground: var(--foreground);
+
+  /* Schedule category colors */
+  --category-required: var(--color-deep-red);
+  --category-workshops: var(--color-deep-blue);
+  --category-meals: var(--color-deep-green);
+  --category-socials: var(--color-bright-yellow);
 }
 
 body {

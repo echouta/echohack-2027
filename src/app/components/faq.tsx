@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { assetSrc } from "./assets";
 
 const ASSET_EXT: "png" | "svg" = "png";
 
@@ -9,11 +10,16 @@ const placeholderSrc = (p: Placeholder) =>
   `https://examples.motion.dev/photos/app-store/${p}.jpg`;
 
 
-function imgSrc(item: CardItem) {
-  return placeholderSrc(item.placeholder);
-}
 
 type Placeholder = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h";
+
+function imgSrc(item: CardItem) {
+  return assetSrc(
+    "faq",
+    item.id,
+    item.placeholder.charCodeAt(0) - "a".charCodeAt(0),
+  );
+}
 
 interface CardItem {
   id: string; // also the asset filename: q1 -> q1.png / q1.svg
@@ -479,9 +485,9 @@ export default function FAQ() {
           font-family: var(--font-craze);
           font-weight: 700;
           font-size: 4rem;
-          color: #fff;
-          -webkit-text-stroke: 0.5px #000;
-          text-shadow: 6px 6px 0 #f84535;
+          color: var(--foreground);
+          -webkit-text-stroke: 0.5px var(--color-black);
+          text-shadow: 6px 6px 0 var(--accent);
           letter-spacing: -0.05em;
           margin: 5px 0;
           text-align: center;
@@ -544,10 +550,10 @@ export default function FAQ() {
           min-width: 0;
           height: 100%;
 
-          filter: drop-shadow(var(--edge) 0 0 #fff)
-            drop-shadow(calc(var(--edge) * -1) 0 0 #fff)
-            drop-shadow(0 var(--edge) 0 #fff)
-            drop-shadow(0 calc(var(--edge) * -1) 0 #fff);
+          filter: drop-shadow(var(--edge) 0 0 var(--color-white))
+            drop-shadow(calc(var(--edge) * -1) 0 0 var(--color-white))
+            drop-shadow(0 var(--edge) 0 var(--color-white))
+            drop-shadow(0 calc(var(--edge) * -1) 0 var(--color-white));
         }
 
         .app-store .panel.follow {
@@ -572,8 +578,8 @@ export default function FAQ() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: #000;
-          color: #fff;
+          background: var(--color-black);
+          color: var(--foreground);
           cursor: pointer;
           clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
           transition:
@@ -583,7 +589,7 @@ export default function FAQ() {
         }
 
         .app-store .arrow-button:hover:not(:disabled) {
-          background: #f84535;
+          background: var(--accent);
           transform: scale(1.06);
         }
 
@@ -614,16 +620,16 @@ export default function FAQ() {
           justify-content: center;
           align-items: center;
 
-          filter: drop-shadow(var(--edge) 0 0 #fff)
-            drop-shadow(calc(var(--edge) * -1) 0 0 #fff)
-            drop-shadow(0 var(--edge) 0 #fff)
-            drop-shadow(0 calc(var(--edge) * -1) 0 #fff);
+          filter: drop-shadow(var(--edge) 0 0 var(--color-white))
+            drop-shadow(calc(var(--edge) * -1) 0 0 var(--color-white))
+            drop-shadow(0 var(--edge) 0 var(--color-white))
+            drop-shadow(0 calc(var(--edge) * -1) 0 var(--color-white));
         }
 
         .app-store .card-content {
           pointer-events: auto;
           position: relative;
-          background: var(--layer, #f4f4f5);
+          background: var(--background-alt);
           overflow: hidden;
           width: 100%;
           height: 100%;
@@ -711,7 +717,7 @@ export default function FAQ() {
         }
 
         .app-store .title-container h2 {
-          color: #fff;
+          color: var(--foreground);
           margin: 10px 0;
           text-wrap: balance;
           font-family: var(--font-thezore);
@@ -725,13 +731,15 @@ export default function FAQ() {
         }
 
         .app-store .dark .h3 {
-          color: #fff;
+          color: var(--foreground);
           font-family: var(--font-thezore);
           font-weight: 300;
         }
 
         .app-store .light .h3 {
-          color: #000;
+          color: var(--foreground-alt);
+          font-family: var(--font-thezore);
+          font-weight: 300;
         }
 
         .app-store .h6 {
@@ -739,9 +747,9 @@ export default function FAQ() {
           font-weight: 700;
           font-size: 1.1rem;
           text-transform: uppercase;
-          color: #fff;
-          -webkit-text-stroke: 0.5px #000;
-          text-shadow: 3px 3px 0 #f84535;
+          color: var(--foreground);
+          -webkit-text-stroke: 0.5px var(--color-black);
+          text-shadow: 3px 3px 0 var(--accent);
         }
 
         .app-store .overlay {
@@ -756,8 +764,8 @@ export default function FAQ() {
           padding: 45px calc(var(--slant) + 40px) 55px;
           width: 100%;
           box-sizing: border-box;
-          color: var(--text, #18181b);
-          background: var(--layer, #f4f4f5);
+          color: var(--foreground-alt);
+          background: var(--background-alt);
           font-size: 1.3rem;
           line-height: 1.6;
         }
