@@ -21,6 +21,20 @@ export default function RegisterPage() {
         }
     }
 
+    async function signInWithGitHub() {
+        setError(null);
+        const supabase = createClient();
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: "github",
+            options: {
+                redirectTo: `${window.location.origin}/auth/callback`,
+            },
+        });
+        if (error) {
+            setError(error.message);
+        }
+    }
+
     async function registerSubmit(formData: FormData) {
         setError(null);
         const supabase = createClient();
@@ -87,6 +101,12 @@ export default function RegisterPage() {
                 className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"
             >
                 Sign in with Google
+            </button>
+            <button
+                onClick={signInWithGitHub}
+                className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"
+            >
+                Sign in with GitHub
             </button>
             {error && <p className="mt-4 text-red-300">{error}</p>}
         </main>
