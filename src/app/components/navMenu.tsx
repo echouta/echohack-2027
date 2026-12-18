@@ -136,14 +136,8 @@ export default function NavMenu({ docked }: { docked: boolean }) {
         }
 
         .echo-countdown-size {
-          zoom: 0.55;
+          zoom: 0.45;
           margin-top: 0;
-        }
-
-        @media (max-width: 640px) {
-          .echo-countdown-size {
-            zoom: 0.45;
-          }
         }
 
         .echo-menu {

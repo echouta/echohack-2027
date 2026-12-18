@@ -221,6 +221,7 @@ export default function About() {
         <div className="echo-about-inner">
           <header>
             <h2 className="echo-about-title">About</h2>
+            <h4 className="echo-about-subtitle"></h4>
           </header>
 
           <div className="echo-about-layout">

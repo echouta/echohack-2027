@@ -183,7 +183,7 @@ export default function Intro({ docked, onDock }: {
         position: "relative", width: "100%", minHeight: "100svh",
         display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", padding: "0 16px", boxSizing: "border-box",
-        background: "linear-gradient(to top, #1f1f1f, #adc5cf)",
+        background: "var(--background)",
       }}
     >
       <h1
@@ -212,12 +212,6 @@ export default function Intro({ docked, onDock }: {
         tabIndex={0}
         aria-label="Open the box"
         onClick={play}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            play();
-          }
-        }}
         style={{
           position: "relative", width: S, height: S, flexShrink: 0,
           marginTop: 80, marginBottom: 32, cursor: logo ? "default" : "pointer",
@@ -274,7 +268,7 @@ export default function Intro({ docked, onDock }: {
                     right: 0,
                     margin: "0 auto",
                     width: "auto",
-                    height: 95,
+                    height: 64,
                     zIndex: 1999998,
                     pointerEvents: "none",
                     display: "flex",
@@ -314,17 +308,6 @@ export default function Intro({ docked, onDock }: {
           <motion.div layoutId="eh-countdown"><Countdown /></motion.div>
         )}
       </div>
-      <style jsx global>{`
-        .echo-docked-logo {
-          height: 95px;
-        }
-
-        @media (max-width: 640px) {
-          .echo-docked-logo {
-            height: 64px;
-          }
-        }
-      `}</style>
     </section>
   );
 }
