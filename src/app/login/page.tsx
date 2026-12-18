@@ -2,9 +2,19 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  async function returnToLanding() {
+    router.push('/')
+  }
+
+  async function goToRegister() {
+    router.push('/register')
+  }
 
   async function signInWithGoogle() {
     setError(null);
@@ -56,6 +66,12 @@ export default function LoginPage() {
       </button>
       {error && <p className="mt-4 text-red-300">{error}</p>}
       <label>Don&apos;t have an account?</label>
+      <button
+        onClick={goToRegister}
+        className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"
+      >
+        Register here
+      </button>
 
     </main>
   );

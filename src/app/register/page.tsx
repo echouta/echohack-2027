@@ -41,13 +41,11 @@ export default function RegisterPage() {
             setError("Password must be the same as confirm password");
             return;
         }
-
-        // TODO: Password security
         // TODO: Email confirmation
 
         const { error } = await supabase.auth.signUp({
             email, password,
-            options: { //TODO: Fix the redirect
+            options: {
                 emailRedirectTo: `${origin}/dashboard`,
             },
         });
