@@ -42,4 +42,3 @@ next-env.d.ts
 
 # locks
 bun.lock
-package-lock.json
