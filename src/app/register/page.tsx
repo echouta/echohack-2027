@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useActionState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import RegisterForm from "@/app/components/RegisterForm"
+import Link from 'next/link'
 
 export default function RegisterPage() {
     const [error, setError] = useState<string | null>(null);
@@ -35,67 +38,20 @@ export default function RegisterPage() {
         }
     }
 
-    async function registerSubmit(formData: FormData) {
-        setError(null);
-        const supabase = createClient();
 
-        const email = formData.get("email")?.toString().trim() ?? "";
-        const password = formData.get("password")?.toString() ?? "";
-        const confirmPassword = formData.get("confirm_password")?.toString() ?? "";
-
-        if (!email) {
-            setError("Email is required");
-            return;
-        }
-        if (!password.trim()) {
-            setError("Password is required");
-            return;
-        }
-        if (password !== confirmPassword) {
-            setError("Password must be the same as confirm password");
-            return;
-        }
-        // TODO: Email confirmation
-
-        const { error } = await supabase.auth.signUp({
-            email, password,
-            options: {
-                emailRedirectTo: `${origin}/dashboard`,
-            },
-        });
-        if (error) {
-            setError(error.message);
-        }
-    }
 
     return (
         <main className="min-h-screen flex flex-col items-center justify-center bg-blue-900">
-            <label className="text-4xl font-bold">Register</label><br />
-            <form className="bg-blue-950 p-2" action={registerSubmit}>
 
-                <label>Email</label><br />
-                <input required type="email" name="email" className="bg-white text-black p-1" /><br />
-
-                <label>Password</label><br />
-                <input required type="password" name="password" className="bg-white text-black p-1" /><br />
-
-                <label>Confirm Password</label><br />
-                <input required type="password" name="confirm_password" className="bg-white text-black p-1" /><br />
-
-                <label>Password must be at least 8 characters and include uppercase, lowercase, and a number.</label><br />
-                <button
-                    className="rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100"
+            <RegisterForm></RegisterForm>
+            <label>Have an account? Sign in {' '}
+                <Link
+                    href="/login"
+                    className="underline"
                 >
-                    Create Account
-                </button>
-
-            </form>
-            <button
-                type="submit"
-                className="rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100"
-            >
-                Register
-            </button>
+                    here
+                </Link>
+            </label>
             <button
                 onClick={signInWithGoogle}
                 className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"
@@ -108,7 +64,6 @@ export default function RegisterPage() {
             >
                 Sign in with GitHub
             </button>
-            {error && <p className="mt-4 text-red-300">{error}</p>}
         </main>
     );
 }
