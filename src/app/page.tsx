@@ -4,6 +4,7 @@ import { useState } from "react";
 import Intro from "./components/intro";
 import NavMenu from "./components/navMenu";
 import About from "./components/about";
+import Schedule from "./components/schedule";
 import FAQ from "./components/faq";
 
 export default function Page() {
@@ -37,6 +38,7 @@ export default function Page() {
       <NavMenu docked={dockedLogo !== null} />
       <Intro docked={dockedLogo !== null} onDock={setDockedLogo} />
       <section id="about"><About /></section>
+      <section id="schedule"><Schedule /></section>
       <section id="faq"><FAQ /></section>
     </main>
   );
