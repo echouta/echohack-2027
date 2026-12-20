@@ -5,8 +5,6 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
-  useTransform,
   type MotionValue,
 } from "motion/react";
 import Countdown from "./countdown";
@@ -86,7 +84,6 @@ export default function Intro({ docked, onDock }: {
   docked: boolean;
   onDock: (logoSrc: string) => void;
 }) {
-  const reduce = useReducedMotion();
   const countdown = useServerCountdown();
   const themed =
     FORCE_THEME ?? (countdown !== null && countdown.remainingMs <= UNLOCK_WINDOW_MS);
@@ -102,87 +99,70 @@ export default function Intro({ docked, onDock }: {
  
   const spinX = useMotionValue(-1000);
   const spinY = useMotionValue(TURN);
-  const [gone, setGone] = useState(false);
  
   const shakeY = useMotionValue(0);
   const shakeRX = useMotionValue(0);
   const shakeRY = useMotionValue(0);
   const shakeRZ = useMotionValue(0);
-  const riseY = useMotionValue(0);
-  const growY = useMotionValue(0);
-  const growScale = useMotionValue(0.4);
   const logoFade = useMotionValue(0);
-  const logoY = useTransform(() => 48 + riseY.get() + growY.get());
-  const exitY = useMotionValue(0);
+  const logoTop = useMotionValue(0);
+  const openY = useMotionValue(0);
   const exitTurn = useMotionValue(0);
   const fade = useMotionValue(1);
   const openA = useMotionValue(0);
   const openB = useMotionValue(0);
  
   useEffect(() => {
-    if (reduce) {
-      spinX.set(0);
-      return;
-    }
     animate(spinX, 0, { duration: 1, ease: EASE });
     animate(spinY, TURN + 720, { duration: 1, ease: EASE });
-  }, [reduce, spinX, spinY]);
+  }, [spinX, spinY]);
  
   async function play() {
     if (started.current) return;
     started.current = true;
  
-    if (!reduce) {
-      const shake = {
-        duration: 0.8,
-        times: [0, 0.12, 0.28, 0.44, 0.6, 0.76, 0.88, 1],
-        ease: "easeInOut" as const,
-      };
-      await Promise.all([
-        animate(shakeY, [0, -8, 0, -6, 0, -3, 0, 0], shake),
-        animate(shakeRX, [0, 9, -9, -8, 8, 4, -2, 0], shake),
-        animate(shakeRY, [0, 5, -5, 4, -4, 2, -1, 0], shake),
-        animate(shakeRZ, [0, -9, 9, -8, 7, -4, 2, 0], shake),
-      ]);
-    }
+
+    const open = { duration: 1.2, delay: 0, ease: [0.55, 0, 0.8, 0.4] as [number, number, number, number] };
+
+    const shake = {
+      duration: 0.8,
+      times: [0, 0.12, 0.28, 0.44, 0.6, 0.76, 0.88, 1],
+      ease: "easeInOut" as const,
+    };
+    await Promise.all([
+      animate(shakeY, [0, -8, 0, -6, 0, -3, 0, 0], shake),
+      animate(shakeRX, [0, 9, -9, -8, 8, 4, -2, 0], shake),
+      animate(shakeRY, [0, 5, -5, 4, -4, 2, -1, 0], shake),
+      animate(shakeRZ, [0, -9, 9, -8, 7, -4, 2, 0], shake),
+      animate(openY, 120, open)
+    ]);
  
     const art = themedRef.current ? themedLogo : plainLogo;
+    const smallArtH = Math.min(275, 320 / (art.width / art.height)) * 0.4;
+    const rest = H - smallArtH / 2;
+    logoTop.set(rest + 48);
     setLogo(art);
+
+    await Promise.all([
+      animate(openA, -140, { duration: 0.7, ease: BOUNCE }),
+      animate(openB, -140, { duration: 0.7, delay: 0.55, ease: BOUNCE }),
+      animate(logoTop, rest - 128, { duration: 0.9, delay: 1.1, ease: EASE }),
+      animate(logoFade, 1, { duration: 0.3, delay: 1.1 }),
+    ]);
  
-    if (!reduce) {
-      const exit = { duration: 1.2, delay: 2, ease: [0.55, 0, 0.8, 0.4] as [number, number, number, number] };
-      const grow = { duration: 0.7, delay: 2, ease: "easeOut" as const };
-      await Promise.all([
-        animate(openA, -140, { duration: 0.7, ease: BOUNCE }),
-        animate(openB, -140, { duration: 0.7, delay: 0.55, ease: BOUNCE }),
-        animate(riseY, -176, { duration: 0.9, delay: 1.1, ease: EASE }),
-        animate(growY, 128, grow),
-        animate(growScale, 1, grow),
-        animate(logoFade, 1, { duration: 0.3, delay: 1.1 }),
-        animate(exitY, 192, exit),
-        animate(exitTurn, 540, exit),
-        animate(fade, 0, { duration: 1.2, delay: 2, ease: "linear" }),
-      ]);
-    }
- 
-    if (reduce) {
-      riseY.set(-48);
-      growScale.set(1);
-      logoFade.set(1);
-    }
-    setGone(true);
     onDock(art.src);
   }
  
   const ratio = logo ? logo.width / logo.height : 1;
   const bigH = Math.min(275, 320 / ratio);
+  const smallH = bigH * 0.4;
  
   return (
     <section
       style={{
         position: "relative", width: "100%", minHeight: "100svh",
         display: "flex", flexDirection: "column", alignItems: "center",
-        justifyContent: "center", padding: "0 16px", boxSizing: "border-box",
+        justifyContent: "center", padding: "20svh 16px 40svh", boxSizing: "border-box",
         background: "var(--background)",
       }}
     >
@@ -217,42 +197,41 @@ export default function Intro({ docked, onDock }: {
           marginTop: 80, marginBottom: 32, cursor: logo ? "default" : "pointer",
         }}
       >
-        {!gone && (
-          <motion.div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", rotateX: -36 }}>
+
+        <motion.div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", rotateX: -36 }}>
+          <motion.div
+            style={{
+              position: "relative", width: "100%", height: "100%",
+              transformStyle: "preserve-3d", x: spinX, rotateY: spinY,
+            }}
+          >
             <motion.div
               style={{
-                position: "relative", width: "100%", height: "100%",
-                transformStyle: "preserve-3d", x: spinX, rotateY: spinY,
+                position: "absolute", inset: 0, transformStyle: "preserve-3d",
+                originX: 0.5, originY: 1, originZ: 0,
+                y: shakeY, rotateX: shakeRX, rotateY: shakeRY, rotateZ: shakeRZ,
               }}
             >
               <motion.div
                 style={{
                   position: "absolute", inset: 0, transformStyle: "preserve-3d",
-                  originX: 0.5, originY: 1, originZ: 0,
-                  y: shakeY, rotateX: shakeRX, rotateY: shakeRY, rotateZ: shakeRZ,
+                  y: openY, rotateY: exitTurn,
                 }}
               >
-                <motion.div
-                  style={{
-                    position: "absolute", inset: 0, transformStyle: "preserve-3d",
-                    y: exitY, rotateY: exitTurn,
-                  }}
-                >
-                  <Face fade={fade} turn={180} bg="#e6e6e6" />
-                  <Face fade={fade} turn={-90} bg="#838383" />
-                  <Face fade={fade} turn={-90} axis="X" bg="#cfcfcf" />
-                  <Face fade={fade} turn={0} bg="var(--accent)">EH</Face>
-                  <Face fade={fade} turn={90} bg="#adc5cf">27</Face>
-                  <Flap fade={fade} wall={90} color="#adc5cf" lift={-1} open={openA} />
-                  <Flap fade={fade} wall={-90} color="#adc5cf" lift={-1} open={openA} />
-                  <Flap fade={fade} wall={0} color="var(--accent)" lift={0} open={openB} />
-                  <Flap fade={fade} wall={180} color="var(--accent)" lift={0} open={openB} />
-                </motion.div>
+                <Face fade={fade} turn={180} bg="#e6e6e6" />
+                <Face fade={fade} turn={-90} bg="#838383" />
+                <Face fade={fade} turn={-90} axis="X" bg="#cfcfcf" />
+                <Face fade={fade} turn={0} bg="var(--accent)">EH</Face>
+                <Face fade={fade} turn={90} bg="#adc5cf">27</Face>
+                <Flap fade={fade} wall={90} color="#adc5cf" lift={-1} open={openA} />
+                <Flap fade={fade} wall={-90} color="#adc5cf" lift={-1} open={openA} />
+                <Flap fade={fade} wall={0} color="var(--accent)" lift={0} open={openB} />
+                <Flap fade={fade} wall={180} color="var(--accent)" lift={0} open={openB} />
               </motion.div>
             </motion.div>
           </motion.div>
-        )}
- 
+        </motion.div>
+    
         {logo && (
           <motion.div
             layout
@@ -276,12 +255,13 @@ export default function Intro({ docked, onDock }: {
                   }
                 : {
                     position: "absolute",
-                    top: H - bigH / 2,
-                    left: H - (bigH * ratio) / 2,
-                    width: bigH * ratio,
-                    height: bigH,
+                    top: logoTop,
+                    left: H - (smallH * ratio) / 2,
+                    width: smallH * ratio,
+                    height: smallH,
                     zIndex: 1,
                     pointerEvents: "none",
+                    y: openY
                   }
             }
           >
@@ -292,8 +272,6 @@ export default function Intro({ docked, onDock }: {
                 display: "block",
                 width: docked ? "auto" : "100%",
                 height: "100%",
-                y: logoY,
-                scale: growScale,
                 opacity: logoFade,
               }}
             />
@@ -301,13 +279,9 @@ export default function Intro({ docked, onDock }: {
         )}
       </div>
  
-      <div style={{ marginTop: -120 }}>
-        {docked ? (
-          <div aria-hidden style={{ visibility: "hidden" }}><Countdown /></div>
-        ) : (
-          <motion.div layoutId="eh-countdown"><Countdown /></motion.div>
-        )}
-      </div>
+      <motion.div style={{ marginTop: -120, y: openY}}>
+        <Countdown />
+      </motion.div>
     </section>
   );
 }

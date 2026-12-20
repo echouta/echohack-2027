@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import Countdown from "./countdown";
 
 /* id must match the id of the <section> in page.tsx */
 const LINKS = [
@@ -18,6 +17,18 @@ const LINKS = [
 export default function NavMenu({ docked }: { docked: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [fullWidth, setFullWidth] = useState(48);
+
+  useEffect(() => {
+    const measure = () => {
+      const badge = document.getElementById("mlh-trust-badge");
+      const right = badge ? badge.getBoundingClientRect().left - 12 : window.innerWidth - 18;
+      setFullWidth(right - 50);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -40,6 +51,17 @@ export default function NavMenu({ docked }: { docked: boolean }) {
 
   return (
     <>
+      <motion.div
+        className="echo-bar"
+        initial={false}
+        animate={
+          docked
+            ? { width: fullWidth, height: 48, top: 12 }
+            : { width: 48, height: 48, top: 12 }
+        }
+        transition={{ duration: 0.8, delay: docked ? 0.2 : 0, ease: [0.22, 1, 0.36, 1] }}
+      />
+
       <nav className="echo-nav">
         <button
           type="button"
@@ -51,16 +73,6 @@ export default function NavMenu({ docked }: { docked: boolean }) {
           {open ? "×" : "≡"}
         </button>
       </nav>
-
-      {docked && (
-        <>
-          <div className="echo-dock echo-dock-countdown">
-            <motion.div layoutId="eh-countdown" transition={{ duration: 0.8 }}>
-              <div className="echo-countdown-size"><Countdown /></div>
-            </motion.div>
-          </div>
-        </>
-      )}
 
       <AnimatePresence>
         {open && (
@@ -102,6 +114,52 @@ export default function NavMenu({ docked }: { docked: boolean }) {
           pointer-events: none;
         }
 
+        .echo-bar {
+          position: fixed;
+          left: 18px;
+          z-index: 1999997;
+
+          background: linear-gradient(
+            to right, black, transparent, transparent
+          );
+
+          clip-path: polygon(
+            12px 0,
+            100% 0,
+            calc(100% - 12px) 100%,
+            0 100%
+          );
+
+          pointer-events: none;
+          overflow: hidden;
+        }
+
+        .echo-bar::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+
+          background-image: radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.55) 1.1px,
+            transparent 1.7px
+          );
+
+          background-size: 9px 9px;
+
+          mask-image: linear-gradient(
+            to right,
+            transparent 50%,
+            black 100%
+          );
+
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 50%,
+            black 100%
+          );
+        }
+
         .echo-nav button {
           pointer-events: auto;
           border: 0;
@@ -114,7 +172,7 @@ export default function NavMenu({ docked }: { docked: boolean }) {
           font-family: var(--font-craze);
           -webkit-text-stroke: 2px #000;
           paint-order: stroke fill;
-          clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+          clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
         }
 
         .echo-nav button:hover {
@@ -123,21 +181,11 @@ export default function NavMenu({ docked }: { docked: boolean }) {
 
         .echo-dock {
           position: fixed;
-          top: 12px;
+          top: 3px;
           z-index: 1999998;
           display: flex;
           justify-content: center;
           pointer-events: none;
-        }
-
-        .echo-dock-countdown {
-          left: 0;
-          right: 0;
-        }
-
-        .echo-countdown-size {
-          zoom: 0.45;
-          margin-top: 0;
         }
 
         .echo-menu {

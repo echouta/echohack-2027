@@ -16,6 +16,7 @@
   --color-deep-red-alt: #F5473D;
   --color-deep-blue: #45A1FF;
   --color-deep-green: #22C55E;
+  --color-deep-yellow: #F5A524;
 
   --color-dark-purple: #57526F;
   --color-bright-yellow: #FFBC4D;
@@ -47,10 +48,10 @@
   --button-foreground: var(--foreground);
 
   /* Schedule category colors */
-  --category-required: var(--color-deep-red);
+  --category-required: var(--color-deep-red-alt);
   --category-workshops: var(--color-deep-blue);
   --category-meals: var(--color-deep-green);
-  --category-socials: var(--color-bright-yellow);
+  --category-socials: var(--color-deep-yellow);
 }
 
 body {
