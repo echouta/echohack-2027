@@ -9,6 +9,11 @@ export type LoginState = {
     email?: string;
 }
 
+export type ApplicationState = {
+    error?: string;
+
+}
+
 export async function loginAction(prevState: LoginState, formData: FormData): Promise<LoginState> {
     const email = formData.get("email")?.toString().trim() ?? "";
     const password = formData.get("password")?.toString() ?? "";
@@ -83,4 +88,8 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
     }
 
     redirect('/dashboard'); // throws, so no return needed
+}
+
+export async function applyAction(prevState: ApplicationState, formData: FormData): Promise<ApplicationState> {
+    redirect("/")
 }
