@@ -2,6 +2,7 @@
 // 
 import { useActionState } from "react";
 import { ApplicationState, applyAction } from "@/actions";
+import CSVOptions from "./CSVOptions";
 import Link from "next/link";
 
 export default function ApplicationForm() {
@@ -27,20 +28,14 @@ export default function ApplicationForm() {
             <input type='tel' name="last_name" defaultValue="{state?.phone_number}" maxLength={20} required className="bg-white text-black p-1" /><br />
 
             <label>School</label><br />
-            <select name="school" className="bg-white text-black p-1">
-                <option value="TBD">TBD</option>
-            </select> <br />
+            <CSVOptions select_name="school" file="data/schools.csv"></CSVOptions> <br />
 
             <label>Major</label><br />
-            <select name="major" className="bg-white text-black p-1">
-                <option value="Computer Science">Computer Science</option>
-                <option value="Computer Engineering">Computer Engineering</option>
-                <option value="Mechanical Engineering">Mechnical Engineering</option>
-                <option value="Other">Other</option>
-            </select> <br />
+            <CSVOptions select_name="major" file="data/majors.csv" ></CSVOptions> <br />
 
             <label>Anticipated Graduation Year</label><br />
             <select name="grad_year" className="bg-white text-black p-1">
+                <option value="" disabled>Select an option...</option>
                 <option value="2027">2027</option>
                 <option value="2028">2028</option>
                 <option value="2029">2029</option>
@@ -48,23 +43,18 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Current Level of Study</label><br />
-            <select name="level_of_study" className="bg-white text-black p-1">
-                <option value="2027">2027</option>
-                <option value="2028">2028</option>
-                <option value="2029">2029</option>
-                <option value="2030">2030</option>
-            </select> <br />
+            <CSVOptions select_name="level_study" file="data/levels_of_study.csv"></CSVOptions> <br />
+
 
             <label>Country of Residence</label><br />
-            <select name="country" className="bg-white text-black p-1">
-                <option value="TBD">TBD</option>
-            </select> <br />
+            <CSVOptions select_name="country" file="data/countries.csv"></CSVOptions> <br />
 
             <label>Gender</label><br />
             <select name="gender" className="bg-white text-black p-1">
-                <option value="2027">2027</option>
-                <option value="2028">2028</option>
-                <option value="2029">2029</option>
+                <option value="" disabled>Select an option...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-binary">Non-binary</option>
                 <option value="Other">Prefer to self-describe</option>
             </select> <br />
 
@@ -83,6 +73,8 @@ export default function ApplicationForm() {
                 <option value="2">2</option>
                 <option value="3">3</option>
                 <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6+">6+</option>
             </select> <br />
 
             <label>Resume</label><br />
@@ -95,13 +87,14 @@ export default function ApplicationForm() {
             <input type='text' name="additional_links" placeholder="ex. GitHub, LinkedIn, Devpost, personal website, etc." defaultValue="{state?.additional_links}" maxLength={250} required className="bg-white text-black p-1" /><br />
 
             <label>Anything else you want us to know? (Optional)</label><br />
-            <textarea name="additional_info" className="bg-white text-black p-1"></textarea> <br />
+            <textarea name="additional_info" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue="{state?.additional_info}" maxLength={500}></textarea> <br />
 
             <label>ECHOHack cares greatly about the experience of our hackers. In a few words, what do you hope most to gain out of this event?</label><br />
-            <textarea name="additional_info" className="bg-white text-black p-1"></textarea> <br />
+            <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue="{state?.anticipation}" maxLength={250}></textarea> <br />
 
             <label>T-Shirt Size</label><br />
             <select name="shirt_size" className="bg-white text-black p-1">
+                <option value="" disabled>Select an option...</option>
                 <option value="XS">XS</option>
                 <option value="S">S</option>
                 <option value="M">M</option>
