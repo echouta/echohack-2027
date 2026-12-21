@@ -6,6 +6,7 @@ import NavMenu from "./components/navMenu";
 import About from "./components/about";
 import Schedule from "./components/schedule";
 import FAQ from "./components/faq";
+import Tracks from "./components/tracks";
 
 export default function Page() {
   // null until the box has been opened
@@ -38,6 +39,7 @@ export default function Page() {
       <NavMenu docked={dockedLogo !== null} />
       <Intro docked={dockedLogo !== null} onDock={setDockedLogo} />
       <section id="about"><About /></section>
+      <section id="tracks"><Tracks/></section>
       <section id="schedule"><Schedule /></section>
       <section id="faq"><FAQ /></section>
     </main>

@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
 
 // Temporary for mobile testing on LAN PLEASE REMOVE before release
 module.exports = {
-  allowedDevOrigins: ['192.168.1.13'],
+  allowedDevOrigins: ['192.168.1.209'],
 }
 
 
