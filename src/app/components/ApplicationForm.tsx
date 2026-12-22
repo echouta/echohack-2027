@@ -1,10 +1,7 @@
 'use client';
 // 
-import { useState, useActionState, ChangeEvent } from "react";
+import { useState, useActionState, ChangeEvent, useRef } from "react";
 import { ApplicationState, applyAction } from "@/actions";
-import { User } from '@supabase/supabase-js'
-import { createClient } from "@/lib/supabase/server";
-import { useRouter } from 'next/navigation'
 import CSVOptions from "./CSVOptions";
 import Link from "next/link";
 
@@ -19,6 +16,13 @@ export default function ApplicationForm() {
         setAge(val === "" ? "" : Number(val));
     };
 
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [fileName, setFileName] = useState<string>("No file chosen");
+    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        setFileName(file ? file.name : "No file chosen");
+    };
+
     return (
         <form action={formAction} className="bg-blue-950 p-2">
 
@@ -29,12 +33,12 @@ export default function ApplicationForm() {
             <div id="names" className="grid grid-cols-2" >
                 <div>
                     <label>First Name</label><br />
-                    <input type='text' name="first_name" className="bg-white text-black p-1" defaultValue={state?.first_name} minLength={3} maxLength={50} required /><br />
+                    <input type='text' name="first_name" className="bg-white text-black p-1" defaultValue={state?.first_name} maxLength={50} required /><br />
                 </div>
 
                 <div>
                     <label>Last Name</label><br />
-                    <input type='text' name="last_name" className="bg-white text-black p-1" defaultValue={state?.last_name} minLength={3} maxLength={50} required /><br />
+                    <input type='text' name="last_name" className="bg-white text-black p-1" defaultValue={state?.last_name} maxLength={50} required /><br />
                 </div>
 
 
@@ -42,22 +46,26 @@ export default function ApplicationForm() {
 
 
             <label>Age</label><br />
-            <input type='number' name="age" className="bg-white text-black p-1" id="age" min="1" max="100" step="1" value={age} onChange={handleChange} defaultValue="{state?.age}" required /><br />
+            <input type='number' name="age" className="bg-white text-black p-1" id="age" min="1" max="100" step="1" value={age ?? ''} onChange={handleChange} required /><br />
 
             <label>Phone Number</label><br />
-            <input type='tel' name="last_name" className="bg-white text-black p-1" defaultValue={state?.phone_number} maxLength={20} required /><br />
+            <input type='tel' name="phone_number" className="bg-white text-black p-1" autoComplete="tel" defaultValue={state?.phone_number} maxLength={20} required /><br />
 
             <label>School</label><br />
             <CSVOptions select_name="school" file="data/schools.csv"></CSVOptions> <br />
 
-            <label>If you chose &quot;Other&quot;, please specify your school (optional).</label><br />
-            <input type='text' id="school_other" name="school_other" className="bg-white text-black p-1" defaultValue="{state?.school_other}" minLength={3} maxLength={50} /><br />
+            <div>
+                <label>If you chose &quot;Other&quot;, please specify your school (optional).</label><br />
+                <input type='text' id="school_other" name="school_other" className="bg-white text-black p-1" defaultValue="{state?.school_other}" minLength={3} maxLength={50} /><br />
+            </div>
 
             <label>Major</label><br />
             <CSVOptions select_name="major" file="data/majors.csv" ></CSVOptions> <br />
 
-            <label>If you chose &quot;Other&quot;, please specify your major (optional).</label><br />
-            <input type='text' id="major_other" name="major_other" className="bg-white text-black p-1" defaultValue="{state?.major_other}" minLength={3} maxLength={50} /><br />
+            <div>
+                <label>If you chose &quot;Other&quot;, please specify your major (optional).</label><br />
+                <input type='text' id="major_other" name="major_other" className="bg-white text-black p-1" defaultValue="{state?.major_other}" minLength={3} maxLength={50} /><br />
+            </div>
 
             <label>Anticipated Graduation Year</label><br />
             <select name="grad_year" className="bg-white text-black p-1" required>
@@ -69,7 +77,7 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Current Level of Study</label><br />
-            <CSVOptions select_name="level_study" file="data/levels_of_study.csv"></CSVOptions> <br />
+            <CSVOptions select_name="level_of_study" file="data/levels_of_study.csv"></CSVOptions> <br />
 
             <label>Country of Residence</label><br />
             <CSVOptions select_name="country" file="data/countries.csv"></CSVOptions> <br />
@@ -80,11 +88,15 @@ export default function ApplicationForm() {
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Non-binary">Non-binary</option>
+                <option value="Prefer not to answer">Prefer not to answer</option>
                 <option value="Other">Prefer to self-describe</option>
             </select> <br />
 
-            <label>If you chose &quot;Prefer to self-describe&quot;, please elaborate (optional).</label><br />
-            <input type='text' id="gender_other" name="gender_other" className="bg-white text-black p-1" defaultValue="{state?.gender_other}" minLength={3} maxLength={50} /><br />
+            <div>
+                <label>If you chose &quot;Prefer to self-describe&quot;, please elaborate. (Optional)</label><br />
+                <input type='text' id="gender_other" name="gender_other" className="bg-white text-black p-1" defaultValue={state?.gender_other} minLength={3} maxLength={50} /><br />
+            </div>
+
 
             <label>Race</label><br />
             <div id="race_checkbox">
@@ -101,8 +113,14 @@ export default function ApplicationForm() {
                 <input type="checkbox" name="race" value="Prefer to self-describe"></input> <label>Prefer to self-describe</label><br />
             </div>
 
+            <div>
+                <label>If you chose &quot;Prefer to self-describe&quot;, please elaborate. (Optional)</label> <br />
+                <input type='text' id="race_other" name="race_other" className="bg-white text-black p-1" defaultValue="{state?.race_other}" minLength={3} maxLength={50} /><br />
+            </div>
+
+
             <label>Number of Hackathons Attended</label><br />
-            <select name="prev_hackathons" className="bg-white text-black p-1" defaultValue={state?.hackathons_attended} required>
+            <select name="hackathons_attended" className="bg-white text-black p-1" defaultValue={state?.hackathons_attended} required>
                 <option value="First time">First time</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -112,11 +130,16 @@ export default function ApplicationForm() {
                 <option value="6+">6+</option>
             </select> <br />
 
-            <label>Resume</label><br />
-            <input type="file" id="file-upload" name="resume" className="sr-only" accept=".pdf" defaultValue={state?.resume}></input>
-            <label htmlFor="file-upload" className="cursor-pointer inline-block rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100 transition">Submit File</label> <br />
-            <label>PDF only, 4 MB max</label><br />
-            <label>Companies will use this resume to offer interviews for internships and full-time positions.</label><br />
+            <div>
+                <label>Resume</label><br />
+                <input type="file" id="file-upload" name="resume" className="sr-only" ref={fileInputRef} onChange={handleFileChange} accept=".pdf" defaultValue={state?.resume}></input>
+                <button type="button" className="cursor-pointer inline-block rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100 transition"
+                    onClick={() => fileInputRef.current?.click()}>Choose File</button>
+                <span>{fileName}</span><br />
+                <label>PDF only, 4 MB max</label><br />
+                <label>Companies will use this resume to offer interviews for internships and full-time positions.</label><br />
+            </div>
+
 
             <label>Additional Links (Optional)</label><br />
             <input type='text' name="additional_links" className="bg-white text-black p-1" placeholder="ex. GitHub, LinkedIn, Devpost, personal website, etc." defaultValue={state?.additional_links} maxLength={250} /><br />
@@ -138,7 +161,7 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Dietary Restrictions</label><br />
-            <select name="diet_restrictions" className="bg-white text-black p-1" required>
+            <select name="dietary_restrictions" className="bg-white text-black p-1" required>
                 <option value="" disabled>Select an option...</option>
                 <option value="None">None</option>
                 <option value="Vegetarian">Vegeterian</option>

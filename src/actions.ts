@@ -15,7 +15,7 @@ export type ApplicationState = {
     first_name?: string;
     last_name?: string;
     phone_number?: string;
-    age?: number | FormDataEntryValue;
+    age?: number;
     school?: string;
     school_other?: string;
     major?: string;
@@ -214,7 +214,8 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
             dietary_restrictions: dietary_restrictions,
             shirt_size: shirt_size,
             allergies: allergies,
-            anticipation: anticipation
+            anticipation: anticipation,
+            comms_consent: comms_consent
         }])
     if (error) {
         console.error("error inserting row:", error.message)
