@@ -1,17 +1,27 @@
-"use client"
-
-import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
-import Link from 'next/link'
+import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import ApplicationForm from "../components/ApplicationForm";
 
 // TODO: disable access if not logged in & verified
 
-export default function ApplicationPage() {
+export const instant = false
+
+export default async function ApplicationPage() {
+    await connection();
+    const supabase = await createClient()
+
+    const { data: { user }, error } = await supabase.auth.getUser()
+
+    if (error || !user) {
+        if (error) { console.log(error.message) }
+        redirect('/login')
+    }
+
     return (
         <main className="min-h-screen flex flex-col items-center justify-center bg-blue-900">
             <ApplicationForm></ApplicationForm>
         </main>
+
     )
 }

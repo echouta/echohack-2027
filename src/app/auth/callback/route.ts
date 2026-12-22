@@ -11,10 +11,14 @@ export async function GET(request: Request) {
     // Trade the one-time code for a real session (stored in cookies)
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(`${origin}/dashboard`);
+      return NextResponse.redirect(`${origin}/status`);
+    }
+    else {
+      console.log(error.message)
     }
   }
 
   // Something went wrong: send them back to try again
+
   return NextResponse.redirect(`${origin}/login?error=true`);
 }

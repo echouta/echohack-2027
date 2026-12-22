@@ -1,13 +1,24 @@
 'use client';
 // 
-import { useActionState } from "react";
+import { useState, useActionState, ChangeEvent } from "react";
 import { ApplicationState, applyAction } from "@/actions";
+import { User } from '@supabase/supabase-js'
+import { createClient } from "@/lib/supabase/server";
+import { useRouter } from 'next/navigation'
 import CSVOptions from "./CSVOptions";
 import Link from "next/link";
 
 export default function ApplicationForm() {
-    const initialState: ApplicationState = {}
+
+    const initialState: ApplicationState = {};
     const [state, formAction, isPending] = useActionState(applyAction, initialState)
+
+    const [age, setAge] = useState<number | "">("");
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const val = e.target.value;
+        setAge(val === "" ? "" : Number(val));
+    };
+
     return (
         <form action={formAction} className="bg-blue-950 p-2">
 
@@ -15,26 +26,41 @@ export default function ApplicationForm() {
 
             {state?.error && <p className="mt-4 text-red-300">{state.error}</p>}
 
-            <label>First Name</label><br />
-            <input type='text' name="first_name" defaultValue="{state?.first_name}" minLength={3} maxLength={50} required className="bg-white text-black p-1" /><br />
+            <div id="names" className="grid grid-cols-2" >
+                <div>
+                    <label>First Name</label><br />
+                    <input type='text' name="first_name" className="bg-white text-black p-1" defaultValue={state?.first_name} minLength={3} maxLength={50} required /><br />
+                </div>
 
-            <label>Last Name</label><br />
-            <input type='text' name="last_name" defaultValue="{state?.last_name}" minLength={3} maxLength={50} required className="bg-white text-black p-1" /><br />
+                <div>
+                    <label>Last Name</label><br />
+                    <input type='text' name="last_name" className="bg-white text-black p-1" defaultValue={state?.last_name} minLength={3} maxLength={50} required /><br />
+                </div>
+
+
+            </div>
+
 
             <label>Age</label><br />
-            <input type='text' name="age" defaultValue="{state?.age}" required className="bg-white text-black p-1" /><br />
+            <input type='number' name="age" className="bg-white text-black p-1" id="age" min="1" max="100" step="1" value={age} onChange={handleChange} defaultValue="{state?.age}" required /><br />
 
             <label>Phone Number</label><br />
-            <input type='tel' name="last_name" defaultValue="{state?.phone_number}" maxLength={20} required className="bg-white text-black p-1" /><br />
+            <input type='tel' name="last_name" className="bg-white text-black p-1" defaultValue={state?.phone_number} maxLength={20} required /><br />
 
             <label>School</label><br />
             <CSVOptions select_name="school" file="data/schools.csv"></CSVOptions> <br />
 
+            <label>If you chose &quot;Other&quot;, please specify your school (optional).</label><br />
+            <input type='text' id="school_other" name="school_other" className="bg-white text-black p-1" defaultValue="{state?.school_other}" minLength={3} maxLength={50} /><br />
+
             <label>Major</label><br />
             <CSVOptions select_name="major" file="data/majors.csv" ></CSVOptions> <br />
 
+            <label>If you chose &quot;Other&quot;, please specify your major (optional).</label><br />
+            <input type='text' id="major_other" name="major_other" className="bg-white text-black p-1" defaultValue="{state?.major_other}" minLength={3} maxLength={50} /><br />
+
             <label>Anticipated Graduation Year</label><br />
-            <select name="grad_year" className="bg-white text-black p-1">
+            <select name="grad_year" className="bg-white text-black p-1" required>
                 <option value="" disabled>Select an option...</option>
                 <option value="2027">2027</option>
                 <option value="2028">2028</option>
@@ -45,12 +71,11 @@ export default function ApplicationForm() {
             <label>Current Level of Study</label><br />
             <CSVOptions select_name="level_study" file="data/levels_of_study.csv"></CSVOptions> <br />
 
-
             <label>Country of Residence</label><br />
             <CSVOptions select_name="country" file="data/countries.csv"></CSVOptions> <br />
 
             <label>Gender</label><br />
-            <select name="gender" className="bg-white text-black p-1">
+            <select name="gender" id="gender" className="bg-white text-black p-1">
                 <option value="" disabled>Select an option...</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -58,16 +83,26 @@ export default function ApplicationForm() {
                 <option value="Other">Prefer to self-describe</option>
             </select> <br />
 
+            <label>If you chose &quot;Prefer to self-describe&quot;, please elaborate (optional).</label><br />
+            <input type='text' id="gender_other" name="gender_other" className="bg-white text-black p-1" defaultValue="{state?.gender_other}" minLength={3} maxLength={50} /><br />
+
             <label>Race</label><br />
             <div id="race_checkbox">
-                <input type="checkbox" name="Black or African-American"></input> <label>Black or African-American</label><br />
-                <input type="checkbox" name="Asian (Other)"></input> <label>Asian (Other)</label><br />
-                <input type="checkbox" name="Prefer not to answer"></input> <label>Prefer not to answer</label><br />
-                <input type="checkbox" name="Prefer to self-describe"></input> <label>Prefer to self-describe</label><br />
+                <input type="checkbox" name="race" value="American Indian or Alaskan Native"></input> <label>American Indian or Alaskan Native</label><br />
+                <input type="checkbox" name="race" value="Asian (East Asia)"></input> <label>Asian (East Asia)</label><br />
+                <input type="checkbox" name="race" value="Asian (Southeast Asia)"></input> <label>Asian (Southeast Asia)</label><br />
+                <input type="checkbox" name="race" value="Asian (Indian Subcontinent)"></input> <label>Asian (Indian Subcontinent)</label><br />
+                <input type="checkbox" name="race" value="Asian (Other)"></input> <label>Asian (Other)</label><br />
+                <input type="checkbox" name="race" value="Black or African-American"></input> <label>Black or African-American</label><br />
+                <input type="checkbox" name="race" value="Middle Eastern or North African"></input> <label>Middle Eastern or North African</label><br />
+                <input type="checkbox" name="race" value="Hispanic or Latino"></input> <label>Hispanic or Latino</label><br />
+                <input type="checkbox" name="race" value="White"></input> <label>White</label><br />
+                <input type="checkbox" name="race" value="Prefer not to answer"></input> <label>Prefer not to answer</label><br />
+                <input type="checkbox" name="race" value="Prefer to self-describe"></input> <label>Prefer to self-describe</label><br />
             </div>
 
             <label>Number of Hackathons Attended</label><br />
-            <select name="prev_hackathons" className="bg-white text-black p-1">
+            <select name="prev_hackathons" className="bg-white text-black p-1" defaultValue={state?.hackathons_attended} required>
                 <option value="First time">First time</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -78,22 +113,22 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Resume</label><br />
-            <input type="file" id="file-upload" name="file" className="sr-only"></input>
+            <input type="file" id="file-upload" name="resume" className="sr-only" accept=".pdf" defaultValue={state?.resume}></input>
             <label htmlFor="file-upload" className="cursor-pointer inline-block rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100 transition">Submit File</label> <br />
             <label>PDF only, 4 MB max</label><br />
             <label>Companies will use this resume to offer interviews for internships and full-time positions.</label><br />
 
             <label>Additional Links (Optional)</label><br />
-            <input type='text' name="additional_links" placeholder="ex. GitHub, LinkedIn, Devpost, personal website, etc." defaultValue="{state?.additional_links}" maxLength={250} required className="bg-white text-black p-1" /><br />
+            <input type='text' name="additional_links" className="bg-white text-black p-1" placeholder="ex. GitHub, LinkedIn, Devpost, personal website, etc." defaultValue={state?.additional_links} maxLength={250} /><br />
 
             <label>Anything else you want us to know? (Optional)</label><br />
-            <textarea name="additional_info" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue="{state?.additional_info}" maxLength={500}></textarea> <br />
+            <textarea name="additional_info" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.additional_info} maxLength={500}></textarea> <br />
 
             <label>ECHOHack cares greatly about the experience of our hackers. In a few words, what do you hope most to gain out of this event?</label><br />
-            <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue="{state?.anticipation}" maxLength={250}></textarea> <br />
+            <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.anticipation} maxLength={250} required></textarea> <br />
 
             <label>T-Shirt Size</label><br />
-            <select name="shirt_size" className="bg-white text-black p-1">
+            <select name="shirt_size" className="bg-white text-black p-1" required>
                 <option value="" disabled>Select an option...</option>
                 <option value="XS">XS</option>
                 <option value="S">S</option>
@@ -103,7 +138,8 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Dietary Restrictions</label><br />
-            <select name="diet_restrictions" className="bg-white text-black p-1">
+            <select name="diet_restrictions" className="bg-white text-black p-1" required>
+                <option value="" disabled>Select an option...</option>
                 <option value="None">None</option>
                 <option value="Vegetarian">Vegeterian</option>
                 <option value="Vegan">Vegan</option>
@@ -113,14 +149,14 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Food Allergies</label><br />
-            <input type='text' name="allergies" placeholder="Leave blank if none" defaultValue="{state?.allergies}" maxLength={50} required className="bg-white text-black p-1" /><br />
+            <input type='text' name="allergies" className="bg-white text-black p-1" placeholder="Leave blank if none" defaultValue="{state?.allergies}" maxLength={50} /><br />
 
-            <input type="checkbox" name="publication_permission"></input> <label>
+            <input type="checkbox" name="publication_permission" required></input> <label>
                 I grant permission for ECHOHack to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHOHack 2027 for promotional and media purposes,
                 including but not limited to publications, websites, social media, and press releases.
             </label><br />
 
-            <input type="checkbox" name="conduct_agreement"></input> <label>
+            <input type="checkbox" name="conduct_agreement" required></input> <label>
                 I have read and agree to the {' '}
                 <Link
                     href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md"
@@ -129,7 +165,7 @@ export default function ApplicationForm() {
                 </Link>.
             </label><br />
 
-            <input type="checkbox" name="application_share_consent"></input> <label>
+            <input type="checkbox" name="application_share_consent" required></input> <label>
                 I authorize you to share my application/registration information with Major League Hacking for event administration, ranking, and administration
                 (including the creation of linked accounts on MLH and DEV ({''}
                 <Link
@@ -155,7 +191,11 @@ export default function ApplicationForm() {
                 </Link>.
             </label><br />
 
-            <input type="checkbox" name="eligibility_confirmation"></input> <label>
+            <input type="checkbox" name="comm_consent"></input> <label>
+                I authorize MLH + DEV to send me occasional emails about relevant events, career opportunities, and community announcements (optional).
+            </label><br />
+
+            <input type="checkbox" name="eligibility_confirmation" required></input> <label>
                 Please confirm that you are 18+ and a current college student.
             </label><br />
 

@@ -38,8 +38,9 @@ export default function CSVOptions({ select_name, file }: OptionProps) {
 
     return (
         <select
-            name={select_name} value={selectedValue} onChange={(e) => setSelectedValue(e.target.value)}
+            name={select_name} value={selectedValue} id={select_name} onChange={(e) => setSelectedValue(e.target.value)}
             className="bg-white text-black p-1"
+            required
         >
             <option value="" disabled>
                 Select an option...
