@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 
-const VIDEO_ID = "5Xhs11FMI0w"; // the part after watch?v=
+const VIDEO_ID = ""; // the part after watch?v=
 
 const W = 460, H = 290, D = 230;
 
@@ -269,7 +269,7 @@ export default function Livestream({ videoId = VIDEO_ID }: { videoId?: string })
                 .echo-livestream-static,
                 .echo-livestream-soon,
                 .echo-livestream-flash,
-                .echo-livestream-glass { position: absolute; inset: 0; }
+                .echo-livestream-glass { position: absolute; inset: 0; font-family: var(--font-thezore); }
 
                 .echo-livestream-static { width: 100%; height: 100%; image-rendering: pixelated; }
                 .echo-livestream-video { position: absolute; left: ${(SW - VW) / 2}px; width: ${VW}px; height: ${SH}px; border: 0; transform: scaleX(${SQUEEZE}); }
