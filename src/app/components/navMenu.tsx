@@ -10,6 +10,7 @@ const LINKS = [
   { id: "speakers", label: "Speakers" },
   { id: "sponsors", label: "Sponsors" },
   { id: "schedule", label: "Schedule" },
+  { id: "livestream", label: "Livestream" },
   { id: "participate", label: "Participate" },
   { id: "faq", label: "FAQ" },
 ];
