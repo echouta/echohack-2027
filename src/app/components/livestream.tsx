@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 
-const VIDEO_ID = ""; // the part after watch?v=
+const VIDEO_ID = "dQw4w9WgXcQ"; // the part after watch?v=
 
 const W = 460, H = 290, D = 230;
 
