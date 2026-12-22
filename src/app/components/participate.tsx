@@ -84,12 +84,12 @@ export default function Participate() {
             </section>
             <style jsx global>{`
                 .echo-participate {
+                    box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
                     align-items: center;
                     gap: 48px;
                     width: 100%;
-                    padding: 80px 24px;
                     background: var(--background);
                     color: var(--foreground);
                 }
