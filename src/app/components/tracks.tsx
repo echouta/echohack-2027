@@ -24,16 +24,16 @@ import {
 } from "motion/react";
 import { assetSrc } from "./assets";
 
-import overall from "../../assets/images/coco.png";
-import heroes from "../../assets/images/coco.png";
-import villains from "../../assets/images/coco.png";
-import impact from "../../assets/images/coco.png";
-import robotics from "../../assets/images/coco.png";
-import medical from "../../assets/images/coco.png";
-import ml from "../../assets/images/coco.png";
-import beginner from "../../assets/images/coco.png";
-import design from "../../assets/images/coco.png";
-import interactive from "../../assets/images/coco.png";
+import overall from "@/assets/images/characters/superman.png";
+import heroes from "@/assets/images/characters/batman.png";
+import villains from "@/assets/images/characters/joker.png";
+import impact from "@/assets/images/characters/wonderwoman.png";
+import robotics from "@/assets/images/characters/optimus-prime.png";
+import medical from "@/assets/images/characters/leo-tmnt.png";
+import ml from "@/assets/images/characters/ironman.png";
+import beginner from "@/assets/images/characters/spiderman.png";
+import design from "@/assets/images/characters/sailor-moon.png";
+import interactive from "@/assets/images/characters/link.png";
 
 interface Track {
   id: string;
