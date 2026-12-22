@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 
-const VIDEO_ID = "rFZHOHl-L8A"; // the part after watch?v=
+const VIDEO_ID = "5Xhs11FMI0w"; // the part after watch?v=
 
-// ok so the tv like a bread and bread is a box so the tv is a box
 const W = 460, H = 290, D = 230;
 
-// screen is 272 by 204. divide em. 1.333. thats 4:3 babyyy old tv shape
+// screen is 272 by 204 to preserve a 4:3 aspect ratio
 const SW = 272, SH = 204;
 
-// youtube is 16:9 (wide boi) tv is 4:3 (square-ish boi)
-// VW = 204 * 16 / 9 = 362ish = how wide the video WANTS to be
-// squish by 0.86 -> 312. screen is 272. 40 extra pixels. chop 20 off each side. yippie
-const SQUEEZE = 0.86;
+// youtube is 16:9 tv is 4:3
+// VW = 204 * 16 / 9 = 362.66
+// squish by 0.8 -> 362.66 * 0.8 = 290.13
+// the video gets cut by 290 - 272 = 18 relative pixels
+// meaning on each edge we cut around 9 relative pixels
+// so for 1080p its 9 * 1080 / 362.66 = 26.8 ~ 27 actual pixels which im fine with
+const SQUEEZE = 0.80;
 const VW = (SH * 16) / 9;
 
 // im so tired
@@ -37,7 +39,7 @@ function Static() {
         if (!ctx || !wasm.current) return;
         const { mem, noise } = wasm.current;
         seed.current = noise(seed.current);
-        // 256 * 256 * 4 = 262,144
+        // 256 * 256 * 4 (rgba) = 262,144
         ctx.putImageData(new ImageData(new Uint8ClampedArray(mem.buffer, 0, 262_144), 256, 256), 0, 0);
     };
 
@@ -90,7 +92,7 @@ export default function Livestream({ videoId = VIDEO_ID }: { videoId?: string })
         if (!reduceMotion) {
             // shake: left 9, right 6, left 3, stop. getting smaller
             animate(jolt, [0, -9, 6, -3, 0], { duration: 0.35 });
-            // degrees!! tip back 17, THUNK 0, boing 4, 0, boing 1, 0
+            // tip back 17, THUNK 0, boing 4, thump 0, boing 1, rest 0
             await animate(tip, [0, 17, 0, 4, 0, 1, 0], {
                 duration: 1.15,
                 times: [0, 0.3, 0.6, 0.73, 0.85, 0.92, 1],
@@ -107,6 +109,7 @@ export default function Livestream({ videoId = VIDEO_ID }: { videoId?: string })
                 <div ref={box} className="echo-livestream-stage" style={{ "--k": k } as CSSProperties}>
                     <div className="echo-livestream-scale">
                         <div className="echo-livestream-mount">
+                            {/* Tilt it a bit down and use turn from motion for rotateY */}
                             <motion.div className="echo-livestream-view" style={{ rotateX: -12, rotateY: turn }}>
                                 <motion.div
                                     className="echo-livestream-tv"
@@ -208,12 +211,12 @@ export default function Livestream({ videoId = VIDEO_ID }: { videoId?: string })
                 .echo-livestream-view,
                 .echo-livestream-tv { position: absolute; inset: 0; transform-style: preserve-3d; }
 
-                /* pivot is halfay bottom BACK edge so it tips like a real thing */
+                /* pivot is halfway bottom BACK edge so it tips like a real thing */
                 .echo-livestream-tv { transform-origin: 50% 100% -${D / 2}px; cursor: pointer; }
                 .echo-livestream-tv:not([role="button"]) { cursor: default; }
                 .echo-livestream-tv:focus-visible .echo-livestream-front { outline: 3px solid var(--color-gray-blue); }
 
-                /* FOLD THE BREAD. front/back come out D/2. left/right turn 90 and go W/2. top/bottom flip 90 and go H/2 */
+                /* front/back come out D/2. left/right turn 90 and go W/2. top/bottom flip 90 and go H/2 */
                 /* half!! because u start in the MIDDLE of the box. (W-D)/2 and (H-D)/2 just center the skinny faces first */
                 .echo-livestream-side { position: absolute; box-sizing: border-box; border: 1px solid #222; }
                 .echo-livestream-front,
@@ -229,7 +232,7 @@ export default function Livestream({ videoId = VIDEO_ID }: { videoId?: string })
                 .echo-livestream-bottom { transform: rotateX(-90deg) translateZ(${H / 2}px); background: #555; }
                 .echo-livestream-top { transform: rotateX(90deg) translateZ(${H / 2}px); background: #c4c4c1; }
 
-                /* bunny ears. 30px each side of middle, lean 18 degrees opposite ways, sit D/4 toward the back */
+                /* 30px each side of middle, lean 18 degrees opposite ways, sit D/4 toward the back */
                 .echo-livestream-antenna {
                     position: absolute;
                     top: -150px;
