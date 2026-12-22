@@ -6,6 +6,7 @@ import NavMenu from "./components/navMenu";
 import About from "./components/about";
 import Tracks from "./components/tracks";
 import Speakers from "./components/speakers";
+import Sponsors from "./components/sponsors";
 import Schedule from "./components/schedule";
 import FAQ from "./components/faq";
 
@@ -42,6 +43,7 @@ export default function Page() {
       <section id="about"><About /></section>
       <section id="tracks"><Tracks/></section>
       <section id="speakers"><Speakers /></section>
+      <section id="sponsors"><Sponsors/></section>
       <section id="schedule"><Schedule /></section>
       <section id="faq"><FAQ /></section>
     </main>

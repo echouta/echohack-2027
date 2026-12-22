@@ -53,6 +53,13 @@
   --category-workshops: var(--color-deep-blue);
   --category-meals: var(--color-deep-green);
   --category-socials: var(--color-deep-yellow);
+
+  /* Sponsor tier colors */
+  --tier-title: var(--color-deep-red);
+  --tier-platinum: var(--color-baby-blue);
+  --tier-gold: var(--color-bright-yellow);
+  --tier-silver: var(--color-silver);
+  --tier-bronze: var(--color-terracota-brown);
 }
 
 body {
