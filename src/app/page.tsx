@@ -4,9 +4,10 @@ import { useState } from "react";
 import Intro from "./components/intro";
 import NavMenu from "./components/navMenu";
 import About from "./components/about";
+import Tracks from "./components/tracks";
+import Speakers from "./components/speakers";
 import Schedule from "./components/schedule";
 import FAQ from "./components/faq";
-import Tracks from "./components/tracks";
 
 export default function Page() {
   // null until the box has been opened
@@ -40,6 +41,7 @@ export default function Page() {
       <Intro docked={dockedLogo !== null} onDock={setDockedLogo} />
       <section id="about"><About /></section>
       <section id="tracks"><Tracks/></section>
+      <section id="speakers"><Speakers /></section>
       <section id="schedule"><Schedule /></section>
       <section id="faq"><FAQ /></section>
     </main>
