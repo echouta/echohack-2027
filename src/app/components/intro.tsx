@@ -9,8 +9,8 @@ import {
 } from "motion/react";
 import Countdown from "./countdown";
 import { useServerCountdown, UNLOCK_WINDOW_MS } from "../hooks/useServerCountdown";
-import themedLogo from "../../assets/images/echo-hack_27_logo.png";
-import plainLogo from "../../assets/images/echohack.svg";
+import themedLogo from "@/assets/images/logos/echo-hack_27_logo.png";
+import plainLogo from "@/assets/images/logos/echohack.svg";
 
 const S = 160;
 const H = S / 2;
