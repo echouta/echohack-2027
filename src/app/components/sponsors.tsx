@@ -12,21 +12,21 @@ import {
 } from "motion/react";
 import { assetSrc } from "./assets";
 
-import spo1 from "@/assets/images/coco.png";
-import spo2 from "@/assets/images/coco.png";
-import spo3 from "@/assets/images/coco.png";
-import spo4 from "@/assets/images/coco.png";
-import spo5 from "@/assets/images/coco.png";
-import spo6 from "@/assets/images/coco.png";
-import spo7 from "@/assets/images/coco.png";
-import spo8 from "@/assets/images/coco.png";
-import spo9 from "@/assets/images/coco.png";
-import spo10 from "@/assets/images/coco.png";
-import spo11 from "@/assets/images/coco.png";
-import spo12 from "@/assets/images/coco.png";
-import spo13 from "@/assets/images/coco.png";
-import spo14 from "@/assets/images/coco.png";
-import spo15 from "@/assets/images/coco.png";
+import spo1 from "@/assets/images/placeholders/coco.png";
+import spo2 from "@/assets/images/placeholders/coco.png";
+import spo3 from "@/assets/images/placeholders/coco.png";
+import spo4 from "@/assets/images/placeholders/coco.png";
+import spo5 from "@/assets/images/placeholders/coco.png";
+import spo6 from "@/assets/images/placeholders/coco.png";
+import spo7 from "@/assets/images/placeholders/coco.png";
+import spo8 from "@/assets/images/placeholders/coco.png";
+import spo9 from "@/assets/images/placeholders/coco.png";
+import spo10 from "@/assets/images/placeholders/coco.png";
+import spo11 from "@/assets/images/placeholders/coco.png";
+import spo12 from "@/assets/images/placeholders/coco.png";
+import spo13 from "@/assets/images/placeholders/coco.png";
+import spo14 from "@/assets/images/placeholders/coco.png";
+import spo15 from "@/assets/images/placeholders/coco.png";
 
 enum Tier {
   Title,

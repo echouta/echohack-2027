@@ -17,10 +17,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-import sp1 from "@/assets/images/coco.png";
-import sp2 from "@/assets/images/coco.png";
-import sp3 from "@/assets/images/coco.png";
-import sp4 from "@/assets/images/coco.png";
+import sp1 from "@/assets/images/placeholders/coco.png";
+import sp2 from "@/assets/images/placeholders/coco.png";
+import sp3 from "@/assets/images/placeholders/coco.png";
+import sp4 from "@/assets/images/placeholders/coco.png";
 
 interface Speaker {
   id: string;
