@@ -27,7 +27,7 @@ export type ApplicationState = {
     gender_other?: string;
     race?: string[] | FormDataEntryValue[];
     hackathons_attended?: string;
-    resume?: string; // verify this
+    resume?: string | File; // verify this
     additional_links?: string;
     additional_info?: string;
     dietary_restrictions?: string;
@@ -158,7 +158,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     const gender_other = formData.get("gender_other")?.toString().trim() ?? "";
     const race = formData.getAll("race").map(String); // checkboxes
     const hackathons_attended = formData.get("hackathons_attended")?.toString().trim() ?? "";
-    const resume = ""; //file input, tbd
+    const resume = formData.get('resume') as File; //file input, tbd
     const additional_links = formData.get("additional_links")?.toString().trim() ?? ""; // optional
     const additional_info = formData.get("additional_info")?.toString().trim() ?? ""; // optional
     const anticipation = formData.get("anticipation")?.toString().trim() ?? "";
@@ -175,8 +175,8 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
 
 
 
-    const supabase = await createClient()
 
+    const supabase = await createClient()
     // note: submit user id and now() (server) timestamp
     // TODO: grab user_id, check verified email
     // redirect to dashboard if logged in but not verified
@@ -189,6 +189,21 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
         throw new Error("Unauthorized: You must be logged in.");
     }
     const user_id = user.id
+    // file operation
+    let filePath: string = "" // sure hope using let doesn't lead to anything down the line
+    if (resume && resume.size !== 0) {
+        const fileExt = resume.name.split('.').pop()
+        filePath = `${user_id}/${Date.now()}.${fileExt}`
+        const { error: uploadError } = await supabase.storage
+            .from('resume_files')
+            .upload(filePath, resume)
+        if (uploadError) {
+            return returnFormData(uploadError.message)
+        }
+        // skipping public url since bucket should be private
+        // push data
+    }
+
     const { data, error } = await supabase
         .from('hacker_applications')
         .insert([{
@@ -208,7 +223,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
             gender_other: gender_other,
             race: race,
             hackathons_attended: hackathons_attended,
-            //resume: resume,
+            resume: filePath,
             additional_links: additional_links,
             additional_info: additional_info,
             dietary_restrictions: dietary_restrictions,

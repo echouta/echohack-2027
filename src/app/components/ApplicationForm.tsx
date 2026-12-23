@@ -132,7 +132,7 @@ export default function ApplicationForm() {
 
             <div>
                 <label>Resume</label><br />
-                <input type="file" id="file-upload" name="resume" className="sr-only" ref={fileInputRef} onChange={handleFileChange} accept=".pdf" defaultValue={state?.resume}></input>
+                <input type="file" id="file-upload" name="resume" className="sr-only" ref={fileInputRef} onChange={handleFileChange} accept=".pdf"></input>
                 <button type="button" className="cursor-pointer inline-block rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100 transition"
                     onClick={() => fileInputRef.current?.click()}>Choose File</button>
                 <span>{fileName}</span><br />

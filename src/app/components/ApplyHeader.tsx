@@ -15,8 +15,7 @@ export default function ApplyHeader() {
                 />
             </Link>
             <nav className="flex gap-4">
-                <Link href="/login">Login</Link>
-                <Link href="/">Apply</Link>
+                <Link href="/login">Logout</Link>
             </nav>
         </header>
     );
