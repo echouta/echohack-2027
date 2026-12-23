@@ -3,10 +3,15 @@
 import Link from "next/link";
 import { StaticImageData } from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Loading from "@/app/components/loading";
 
 import applyHack from "@/assets/images/participate/apply.png"
 import applyVolunteer from "@/assets/images/participate/volunteer.png"
 import applyMentor from "@/assets/images/participate/mentor.png"
+
+const LOADING_MS = 2000; // extra wait for showing off
 
 interface Method {
     id: string;
@@ -42,9 +47,16 @@ const METHODS: Method[] = [
 
 export default function Participate() {
     const reduceMotion = useReducedMotion();
+    const [busy, setBusy] = useState(false);
+    const router = useRouter();
 
     return (
         <>
+            {busy && (
+                <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "var(--background)" }}>
+                    <Loading />
+                </div>
+            )}
             <section className="echo-participate">
                 <header>
                     <h2 className="echo-participate-title">How do I <br/> Participate?</h2>
@@ -74,7 +86,15 @@ export default function Participate() {
                                 ))}
                             </div>
                             {m.link && (
-                                <Link className="echo-participate-method-button" href={m.link}>
+                                <Link
+                                    className="echo-participate-method-button"
+                                    href={m.link}
+                                    onNavigate={(e) => {
+                                        e.preventDefault();
+                                        setBusy(true);
+                                        setTimeout(() => router.push(m.link!), LOADING_MS);
+                                    }}
+                                >
                                     {m.id}
                                 </Link>
                             )}
