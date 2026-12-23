@@ -11,6 +11,7 @@ import Schedule from "./components/schedule";
 import Livestream from "./components/livestream";
 import Participate from "./components/participate";
 import FAQ from "./components/faq";
+import Footer from "./components/footer"
 
 export default function Page() {
   // null until the box has been opened
@@ -22,12 +23,13 @@ export default function Page() {
       <Intro docked={dockedLogo !== null} onDock={setDockedLogo} />
       <section id="about"><About /></section>
       <section id="tracks"><Tracks/></section>
-      <section id="speakers"><Speakers /></section>
+      <section id="speakers"><Speakers/></section>
       <section id="sponsors"><Sponsors/></section>
-      <section id="schedule"><Schedule /></section>
+      <section id="schedule"><Schedule/></section>
       <section id="livestream"><Livestream/></section>
       <section id="participate"><Participate/></section>
-      <section id="faq"><FAQ /></section>
+      <section id="faq"><FAQ/></section>
+      <Footer/>
     </main>
   );
 }
