@@ -6,20 +6,24 @@ import CSVOptions from "./CSVOptions";
 import Link from "next/link";
 
 export default function ApplicationForm() {
-
     const initialState: ApplicationState = {};
     const [state, formAction, isPending] = useActionState(applyAction, initialState)
+    // TODO: If state has error, scroll up to the top
 
+    // age number select state
     const [age, setAge] = useState<number | "">("");
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         const val = e.target.value;
         setAge(val === "" ? "" : Number(val));
     };
 
+    // resume file state
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [fileName, setFileName] = useState<string>("No file chosen");
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
+        // TODO: reset this to no file chosen upon failure
+        // file metadata cannot be stored on client unfortunately
         setFileName(file ? file.name : "No file chosen");
     };
 

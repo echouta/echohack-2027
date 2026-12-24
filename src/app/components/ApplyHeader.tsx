@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image'
 import Logo from '@/assets/images/echo-hack_27_logo.png'
+import { logoutAction } from '@/actions';
 
 export default function ApplyHeader() {
     return (
@@ -15,7 +16,9 @@ export default function ApplyHeader() {
                 />
             </Link>
             <nav className="flex gap-4">
-                <Link href="/login">Logout</Link>
+                <button
+                    onClick={logoutAction}
+                >Logout</button>
             </nav>
         </header>
     );

@@ -18,6 +18,9 @@ export default async function ApplicationPage() {
         if (error) { console.log(error.message) }
         redirect('/login')
     }
+    if (!user.email_confirmed_at) {
+        redirect('/status')
+    }
 
     return (
         <>

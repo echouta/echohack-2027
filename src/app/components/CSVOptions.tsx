@@ -8,9 +8,10 @@ interface OptionProps {
     file: string
     default_val?: string | undefined
     value_key?: string | undefined
+    option_multiple?: boolean
 }
 
-export default function CSVOptions({ select_name, file, default_val, value_key }: OptionProps) {
+export default function CSVOptions({ select_name, file, default_val, value_key, option_multiple }: OptionProps) {
     const [options, setOptions] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState<string>('');
 
@@ -40,7 +41,7 @@ export default function CSVOptions({ select_name, file, default_val, value_key }
 
     return (
         <select
-            name={select_name} defaultValue={default_val} id={select_name} key={value_key} onChange={(e) => setSelectedValue(e.target.value)}
+            name={select_name} defaultValue={default_val} id={select_name} key={value_key} multiple={option_multiple ?? false} onChange={(e) => setSelectedValue(e.target.value)}
             className="bg-white text-black p-1"
             required
         >

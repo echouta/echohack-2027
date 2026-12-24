@@ -61,6 +61,17 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
     });
 
     if (authError) {
+        if (authError?.code === 'email_not_confirmed') {
+            // Resend email
+            await supabase.auth.resend({
+                type: 'signup',
+                email,
+            })
+            return {
+                error: "The email linked to this account has not been verified. Please check your inbox.",
+                email
+            };
+        }
         return { error: authError.message, email };
     }
 
@@ -109,6 +120,12 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
     }
 
     redirect('/dashboard'); // throws, so no return needed
+}
+
+export async function logoutAction() {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
+    redirect('/login')
 }
 
 export async function applyAction(prevState: ApplicationState, formData: FormData): Promise<ApplicationState> {
