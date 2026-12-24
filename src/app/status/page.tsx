@@ -4,20 +4,22 @@ import { connection } from "next/server";
 import ApplyHeader from "../components/ApplyHeader";
 import ApplicationStatus from "../components/ApplicationStatus";
 import NavButton from "../components/NavButton";
-
-// TODO: disable access if not logged in & verified
+import { SupabaseClient } from "@supabase/supabase-js";
 
 export const instant = false
+
+async function checkPrevHackApps(supabase: SupabaseClient): Promise<boolean> {
+    const { data, error: funcError } = await supabase.rpc("check_previous_hack_apps")
+    return Boolean(data)
+}
 
 export default async function StatusPage() {
     await connection();
     const supabase = await createClient()
 
     const { data: { user }, error } = await supabase.auth.getUser()
+    const prevHackApp = await checkPrevHackApps(supabase)
 
-    async function goToHackerApplication() {
-        redirect("/apply")
-    }
 
     if (error || !user) {
         if (error) { console.log(error.message) }
@@ -25,13 +27,13 @@ export default async function StatusPage() {
     }
 
 
+
     return (
         <>
             <ApplyHeader></ApplyHeader>
             <main className="min-h-screen flex flex-col items-center justify-center bg-blue-900">
-                <label>Application Status</label>
                 <ApplicationStatus></ApplicationStatus>
-                <NavButton href="/apply" label="Apply"></NavButton>
+                <NavButton href="/apply" label="Apply" disabled={prevHackApp} hidden={prevHackApp}></NavButton>
             </main>
         </>
 

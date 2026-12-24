@@ -18,7 +18,10 @@ export default async function ApplicationPage() {
         if (error) { console.log(error.message) }
         redirect('/login')
     }
-    if (!user.email_confirmed_at) {
+    // redirects if user already has a hack app
+    // also should be covered in status page, where there will be an message communicating this
+    const { data, error: funcError } = await supabase.rpc("check_previous_hack_apps")
+    if (data == true) { // NOTE: if any error is thrown then a redirect can be forced for security, potentially
         redirect('/status')
     }
 

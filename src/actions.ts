@@ -34,6 +34,10 @@ export type ApplicationState = {
     shirt_size?: string;
     allergies?: string;
     anticipation?: string;
+    publication_permission?: boolean;
+    application_share_consent?: boolean;
+    eligibility_confirmation?: boolean;
+    comms_consent?: boolean;
 }
 
 export async function loginAction(prevState: LoginState, formData: FormData): Promise<LoginState> {
@@ -102,8 +106,8 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
         }
     }
     // TODO: Password standardization (8-32 chars, etc.)
-    // TODO: Email confirmation
-
+    // TODO: Redirect to some "check your email" page 
+    // (ideally provide some "account activation link")
     const supabase = await createClient();
     const origin = (await headers()).get('origin');
 
@@ -154,13 +158,24 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
             dietary_restrictions: dietary_restrictions,
             shirt_size: shirt_size,
             allergies: allergies,
-            anticipation: anticipation
+            anticipation: anticipation,
+            publication_permission: publication_permission,
+            application_share_consent: application_share_consent,
+            eligibility_confirmation: eligibility_confirmation,
+            comms_consent: comms_consent,
         }
     }
 
 
-    const first_name = formData.get("first_name")?.toString().trim() ?? "";
-    const last_name = formData.get("last_name")?.toString().trim() ?? "";
+    function normalizeName(str: string): string {
+        // capitalize first letter, force all other letters to lowercase
+        if (!str) { return str }
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    }
+
+
+    const first_name = normalizeName(formData.get("first_name")?.toString().trim() ?? "");
+    const last_name = normalizeName(formData.get("last_name")?.toString().trim() ?? "");
     const age = Number(formData.get("age"))
     const phone_number = formData.get("phone_number")?.toString().trim() ?? "";
     const school = formData.get("school")?.toString().trim() ?? "";
@@ -190,16 +205,13 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
 
     // TODO: add null and other data verification checks
     // TODO: standardize first & last names, make sure first char is capitalized and rest are lowercase
-
+    // TODO: if race is empty, assume "Prefer not to answer"
 
     // test fake error
     if (anticipation === "debug") { return returnFormData("error: debug test") }
 
-
     const supabase = await createClient()
-    // TODO: grab user_id, check verified email
-    // redirect to dashboard if logged in but not verified
-    // redirect to landing if not logged in
+    // redirect to login if not logged in (already covered but just in case)
     // TODO: throw error if user already has a hacker submission; implement this last
     const {
         data: { user },
