@@ -6,9 +6,11 @@ import Papa from 'papaparse';
 interface OptionProps {
     select_name: string
     file: string
+    default_val?: string | undefined
+    value_key?: string | undefined
 }
 
-export default function CSVOptions({ select_name, file }: OptionProps) {
+export default function CSVOptions({ select_name, file, default_val, value_key }: OptionProps) {
     const [options, setOptions] = useState<string[]>([]);
     const [selectedValue, setSelectedValue] = useState<string>('');
 
@@ -38,7 +40,7 @@ export default function CSVOptions({ select_name, file }: OptionProps) {
 
     return (
         <select
-            name={select_name} value={selectedValue} id={select_name} onChange={(e) => setSelectedValue(e.target.value)}
+            name={select_name} defaultValue={default_val} id={select_name} key={value_key} onChange={(e) => setSelectedValue(e.target.value)}
             className="bg-white text-black p-1"
             required
         >
@@ -49,6 +51,7 @@ export default function CSVOptions({ select_name, file }: OptionProps) {
                 options.map((item, index) => (
                     <option key={index} value={item}>{item}</option>
                 ))
-            }</select>
+            }
+        </select>
     )
 }

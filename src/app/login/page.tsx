@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from 'next/link'
 import LoginForm from "@/app/components/LoginForm";
 
-// TODO: Instant redirect if logged in
+// TODO: Instant redirect to status or dashboard if logged in
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);

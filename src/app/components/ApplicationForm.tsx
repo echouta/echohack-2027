@@ -52,38 +52,39 @@ export default function ApplicationForm() {
             <input type='tel' name="phone_number" className="bg-white text-black p-1" autoComplete="tel" defaultValue={state?.phone_number} maxLength={20} required /><br />
 
             <label>School</label><br />
-            <CSVOptions select_name="school" file="data/schools.csv"></CSVOptions> <br />
+            <CSVOptions select_name="school" file="data/schools.csv" default_val={state?.school ?? ""} value_key={state?.school}></CSVOptions> <br />
 
             <div>
                 <label>If you chose &quot;Other&quot;, please specify your school (optional).</label><br />
-                <input type='text' id="school_other" name="school_other" className="bg-white text-black p-1" defaultValue="{state?.school_other}" minLength={3} maxLength={50} /><br />
+                <input type='text' id="school_other" name="school_other" className="bg-white text-black p-1" defaultValue={state?.school_other} minLength={3} maxLength={50} /><br />
             </div>
 
             <label>Major</label><br />
-            <CSVOptions select_name="major" file="data/majors.csv" ></CSVOptions> <br />
+            <CSVOptions select_name="major" file="data/majors.csv" default_val={state?.major ?? ""} value_key={state?.major}></CSVOptions> <br />
 
             <div>
                 <label>If you chose &quot;Other&quot;, please specify your major (optional).</label><br />
-                <input type='text' id="major_other" name="major_other" className="bg-white text-black p-1" defaultValue="{state?.major_other}" minLength={3} maxLength={50} /><br />
+                <input type='text' id="major_other" name="major_other" className="bg-white text-black p-1" defaultValue={state?.major_other} minLength={3} maxLength={50} /><br />
             </div>
 
             <label>Anticipated Graduation Year</label><br />
-            <select name="grad_year" className="bg-white text-black p-1" required>
+            <select name="grad_year" className="bg-white text-black p-1" defaultValue={state?.grad_year ?? ""} key={state?.grad_year} required>
                 <option value="" disabled>Select an option...</option>
                 <option value="2027">2027</option>
                 <option value="2028">2028</option>
                 <option value="2029">2029</option>
                 <option value="2030">2030</option>
+                <option value="2031">2031</option>
             </select> <br />
 
             <label>Current Level of Study</label><br />
-            <CSVOptions select_name="level_of_study" file="data/levels_of_study.csv"></CSVOptions> <br />
+            <CSVOptions select_name="level_of_study" file="data/levels_of_study.csv" default_val={state?.level_of_study ?? ""} value_key={state?.level_of_study}></CSVOptions> <br />
 
             <label>Country of Residence</label><br />
-            <CSVOptions select_name="country" file="data/countries.csv"></CSVOptions> <br />
+            <CSVOptions select_name="country" file="data/countries.csv" default_val={state?.country ?? ""} value_key={state?.country} ></CSVOptions> <br />
 
             <label>Gender</label><br />
-            <select name="gender" id="gender" className="bg-white text-black p-1">
+            <select name="gender" id="gender" className="bg-white text-black p-1" defaultValue={state?.gender ?? ""} key={state?.gender}>
                 <option value="" disabled>Select an option...</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -115,12 +116,13 @@ export default function ApplicationForm() {
 
             <div>
                 <label>If you chose &quot;Prefer to self-describe&quot;, please elaborate. (Optional)</label> <br />
-                <input type='text' id="race_other" name="race_other" className="bg-white text-black p-1" defaultValue="{state?.race_other}" minLength={3} maxLength={50} /><br />
+                <input type='text' id="race_other" name="race_other" className="bg-white text-black p-1" defaultValue={state?.race_other} minLength={3} maxLength={50} /><br />
             </div>
 
 
             <label>Number of Hackathons Attended</label><br />
-            <select name="hackathons_attended" className="bg-white text-black p-1" defaultValue={state?.hackathons_attended} required>
+            <select name="hackathons_attended" className="bg-white text-black p-1" defaultValue={state?.hackathons_attended ?? ""} key={state?.hackathons_attended} required>
+                <option value="" disabled>Select an option...</option>
                 <option value="First time">First time</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -151,7 +153,7 @@ export default function ApplicationForm() {
             <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.anticipation} maxLength={250} required></textarea> <br />
 
             <label>T-Shirt Size</label><br />
-            <select name="shirt_size" className="bg-white text-black p-1" required>
+            <select name="shirt_size" className="bg-white text-black p-1" defaultValue={state?.shirt_size ?? ""} key={state?.shirt_size} required>
                 <option value="" disabled>Select an option...</option>
                 <option value="XS">XS</option>
                 <option value="S">S</option>
@@ -161,7 +163,7 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Dietary Restrictions</label><br />
-            <select name="dietary_restrictions" className="bg-white text-black p-1" required>
+            <select name="dietary_restrictions" className="bg-white text-black p-1" defaultValue={state?.dietary_restrictions ?? ""} key={state?.dietary_restrictions} required>
                 <option value="" disabled>Select an option...</option>
                 <option value="None">None</option>
                 <option value="Vegetarian">Vegeterian</option>
@@ -172,7 +174,7 @@ export default function ApplicationForm() {
             </select> <br />
 
             <label>Food Allergies</label><br />
-            <input type='text' name="allergies" className="bg-white text-black p-1" placeholder="Leave blank if none" defaultValue="{state?.allergies}" maxLength={50} /><br />
+            <input type='text' name="allergies" className="bg-white text-black p-1" placeholder="Leave blank if none" defaultValue={state?.allergies} maxLength={50} /><br />
 
             <input type="checkbox" name="publication_permission" required></input> <label>
                 I grant permission for ECHOHack to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHOHack 2027 for promotional and media purposes,
@@ -215,14 +217,14 @@ export default function ApplicationForm() {
             </label><br />
 
             <input type="checkbox" name="comm_consent"></input> <label>
-                I authorize MLH + DEV to send me occasional emails about relevant events, career opportunities, and community announcements (optional).
+                I authorize MLH + DEV to send me occasional emails about relevant events, career opportunities, and community announcements. (Optional)
             </label><br />
 
             <input type="checkbox" name="eligibility_confirmation" required></input> <label>
                 Please confirm that you are 18+ and a current college student.
             </label><br />
 
-            <br />
+            <br /> <label>Please review all answers before submitting.</label> <br />
             <button
                 className="rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100"
                 type="submit"

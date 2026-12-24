@@ -3,7 +3,6 @@
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server';
-import { form } from 'motion/react-client';
 
 export type LoginState = {
     error?: string;
@@ -26,6 +25,7 @@ export type ApplicationState = {
     gender?: string;
     gender_other?: string;
     race?: string[] | FormDataEntryValue[];
+    race_other?: string;
     hackathons_attended?: string;
     resume?: string | File; // verify this
     additional_links?: string;
@@ -68,8 +68,6 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
 }
 
 export async function registerAction(prevState: LoginState, formData: FormData) {
-
-
     const email = formData.get("email")?.toString().trim() ?? "";
     const password = formData.get("password")?.toString() ?? "";
     const confirmPassword = formData.get("confirm_password")?.toString() ?? "";
@@ -117,28 +115,29 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     function returnFormData(message: string) {
         return {
             error: message,
-            first_name,
-            last_name,
-            phone_number,
-            age,
-            school,
-            school_other,
-            major,
-            major_other,
-            grad_year,
-            level_of_study,
-            country,
-            gender,
-            gender_other,
-            race,
-            hackathons_attended,
-            resume, // verify this
-            additional_links,
-            additional_info,
-            dietary_restrictions,
-            shirt_size,
-            allergies,
-            anticipation
+            first_name: first_name,
+            last_name: last_name,
+            phone_number: phone_number,
+            age: age,
+            school: school,
+            school_other: school_other,
+            major: major,
+            major_other: major_other,
+            grad_year: grad_year,
+            level_of_study: level_of_study,
+            country: country,
+            gender: gender,
+            gender_other: gender_other,
+            race: race,
+            race_other: race_other,
+            hackathons_attended: hackathons_attended,
+            resume: resume, // verify this
+            additional_links: additional_links,
+            additional_info: additional_info,
+            dietary_restrictions: dietary_restrictions,
+            shirt_size: shirt_size,
+            allergies: allergies,
+            anticipation: anticipation
         }
     }
 
@@ -157,6 +156,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     const gender = formData.get("gender")?.toString().trim() ?? "";
     const gender_other = formData.get("gender_other")?.toString().trim() ?? "";
     const race = formData.getAll("race").map(String); // checkboxes
+    const race_other = formData.get("race_other")?.toString().trim() ?? "";
     const hackathons_attended = formData.get("hackathons_attended")?.toString().trim() ?? "";
     const resume = formData.get('resume') as File; //file input, tbd
     const additional_links = formData.get("additional_links")?.toString().trim() ?? ""; // optional
@@ -169,18 +169,21 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     const publication_permission = formData.get('publication_permission') === 'on';
     const application_share_consent = formData.get('application_share_consent') === 'on';
     const eligibility_confirmation = formData.get('eligibility_confirmation') === 'on';
-    const comms_consent = formData.get('comms_consent') === 'on';
+    const comms_consent = formData.get('comm_consent') === 'on';
 
     // TODO: add null and other data verification checks
+    // TODO: standardize first & last names, make sure first char is capitalized and rest are lowercase
 
 
+    // test fake error
+    if (anticipation === "debug") { return returnFormData("error: debug test") }
 
 
     const supabase = await createClient()
-    // note: submit user id and now() (server) timestamp
     // TODO: grab user_id, check verified email
     // redirect to dashboard if logged in but not verified
     // redirect to landing if not logged in
+    // TODO: throw error if user already has a hacker submission; implement this last
     const {
         data: { user },
         error: authError,
@@ -222,6 +225,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
             gender: gender,
             gender_other: gender_other,
             race: race,
+            race_other: race_other,
             hackathons_attended: hackathons_attended,
             resume: filePath,
             additional_links: additional_links,
