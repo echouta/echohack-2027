@@ -181,6 +181,11 @@ export default function ApplicationForm() {
                 including but not limited to publications, websites, social media, and press releases.
             </label><br />
 
+            {
+                // Remove this disclaimer later if & when we reach MLH's official Membership Stage.
+            }
+            <br /><label>We are currently in the process of partnering with MLH. The following 3 checkboxes are for this partnership. If we do not end up partnering with MLH, your information will not be shared.</label> <br /> <br />
+
             <input type="checkbox" name="conduct_agreement" required></input> <label>
                 I have read and agree to the {' '}
                 <Link
