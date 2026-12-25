@@ -13,6 +13,7 @@ export default function ApplyHeader() {
                     width={75}
                     height={75}
                     alt="echo hack 2027 logo"
+                    loading="eager"
                 />
             </Link>
             <nav className="flex gap-4">

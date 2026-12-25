@@ -1,6 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useLinkStatus } from 'next/link';
+import Link from 'next/link';
 
 interface NavButtonProps {
     href: string;
@@ -8,18 +9,27 @@ interface NavButtonProps {
     disabled?: boolean;
     hidden?: boolean;
     className?: string;
+    pendingLabel?: string;
 }
 
-export default function NavButton({ href, label, disabled, hidden, className }: NavButtonProps) {
-    const router = useRouter();
+function LinkLabel({ label, pendingLabel }: { label: string; pendingLabel?: string }) {
+    const { pending } = useLinkStatus();
+    return <>{pending && pendingLabel ? pendingLabel : label}</>;
+}
+
+export default function NavButton({ href, label, disabled, hidden, className, pendingLabel }: NavButtonProps) {
+    if (disabled) {
+        return (
+            <></>
+        )
+    }
+
     return (
-        <button
-            className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"
-            onClick={() => router.push(href)}
-            disabled={disabled}
+        <Link
+            href={href}
             hidden={hidden}
-        >
-            {label}
-        </button>
+            className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100">
+            <LinkLabel label={label} pendingLabel={pendingLabel} />
+        </Link>
     );
 }

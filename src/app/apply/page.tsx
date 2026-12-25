@@ -3,12 +3,14 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import ApplicationForm from "../components/ApplicationForm";
 import ApplyHeader from "../components/ApplyHeader";
+import NavButton from "../components/NavButton";
 
 // TODO: disable access if not logged in & verified
 
 export const instant = false
 
 export default async function ApplicationPage() {
+
     await connection();
     const supabase = await createClient()
 
@@ -29,6 +31,7 @@ export default async function ApplicationPage() {
         <>
             <ApplyHeader></ApplyHeader>
             <main className="min-h-screen flex flex-col items-center justify-center bg-blue-900">
+                <NavButton href="/status" label="Return to status page"></NavButton>
                 <ApplicationForm></ApplicationForm>
             </main>
         </>

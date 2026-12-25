@@ -34,6 +34,7 @@ export type ApplicationState = {
     shirt_size?: string;
     allergies?: string;
     anticipation?: string;
+    conduct_agreement?: boolean;
     publication_permission?: boolean;
     application_share_consent?: boolean;
     eligibility_confirmation?: boolean;
@@ -162,6 +163,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
             publication_permission: publication_permission,
             application_share_consent: application_share_consent,
             eligibility_confirmation: eligibility_confirmation,
+            conduct_agreement: conduct_agreeement,
             comms_consent: comms_consent,
         }
     }
@@ -199,6 +201,7 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     const allergies = formData.get("allergies")?.toString().trim() ?? ""; // optional
     // checkboxes
     const publication_permission = formData.get('publication_permission') === 'on';
+    const conduct_agreeement = formData.get('conduct_agreement') === 'on';
     const application_share_consent = formData.get('application_share_consent') === 'on';
     const eligibility_confirmation = formData.get('eligibility_confirmation') === 'on';
     const comms_consent = formData.get('comm_consent') === 'on';

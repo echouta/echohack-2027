@@ -23,15 +23,15 @@ export default function ApplicationForm() {
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         // TODO: reset this to no file chosen upon failure
-        // file metadata cannot be stored on client unfortunately
+        // NOTE: file metadata cannot be stored on client unfortunately
         setFileName(file ? file.name : "No file chosen");
     };
 
     return (
         <form action={formAction} className="bg-blue-950 p-2">
 
-            <label className="text-4xl font-bold">ECHOHack Application</label><br />
-
+            <label className="text-4xl font-bold">ECHOHack Hacker Application</label><br />
+            <label> All fields are required unless marked as (Optional).</label>
             {state?.error && <p className="mt-4 text-red-300">{state.error}</p>}
 
             <div id="names" className="grid grid-cols-2" >
@@ -105,17 +105,17 @@ export default function ApplicationForm() {
 
             <label>Race</label><br />
             <div id="race_checkbox">
-                <input type="checkbox" name="race" value="American Indian or Alaskan Native"></input> <label>American Indian or Alaskan Native</label><br />
-                <input type="checkbox" name="race" value="Asian (East Asia)"></input> <label>Asian (East Asia)</label><br />
-                <input type="checkbox" name="race" value="Asian (Southeast Asia)"></input> <label>Asian (Southeast Asia)</label><br />
-                <input type="checkbox" name="race" value="Asian (Indian Subcontinent)"></input> <label>Asian (Indian Subcontinent)</label><br />
-                <input type="checkbox" name="race" value="Asian (Other)"></input> <label>Asian (Other)</label><br />
-                <input type="checkbox" name="race" value="Black or African-American"></input> <label>Black or African-American</label><br />
-                <input type="checkbox" name="race" value="Middle Eastern or North African"></input> <label>Middle Eastern or North African</label><br />
-                <input type="checkbox" name="race" value="Hispanic or Latino"></input> <label>Hispanic or Latino</label><br />
-                <input type="checkbox" name="race" value="White"></input> <label>White</label><br />
-                <input type="checkbox" name="race" value="Prefer not to answer"></input> <label>Prefer not to answer</label><br />
-                <input type="checkbox" name="race" value="Prefer to self-describe"></input> <label>Prefer to self-describe</label><br />
+                <input type="checkbox" name="race" value="American Indian or Alaskan Native" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>American Indian or Alaskan Native</label><br />
+                <input type="checkbox" name="race" value="Asian (East Asia)" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Asian (East Asia)</label><br />
+                <input type="checkbox" name="race" value="Asian (Southeast Asia)" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Asian (Southeast Asia)</label><br />
+                <input type="checkbox" name="race" value="Asian (Indian Subcontinent)" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Asian (Indian Subcontinent)</label><br />
+                <input type="checkbox" name="race" value="Asian (Other)" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Asian (Other)</label><br />
+                <input type="checkbox" name="race" value="Black or African-American" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Black or African-American</label><br />
+                <input type="checkbox" name="race" value="Middle Eastern or North African" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Middle Eastern or North African</label><br />
+                <input type="checkbox" name="race" value="Hispanic or Latino" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Hispanic or Latino</label><br />
+                <input type="checkbox" name="race" value="White" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>White</label><br />
+                <input type="checkbox" name="race" value="Prefer not to answer" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Prefer not to answer</label><br />
+                <input type="checkbox" name="race" value="Prefer to self-describe" defaultChecked={state?.race?.includes("American Indian or Alaskan Native")}></input> <label>Prefer to self-describe</label><br />
             </div>
 
             <div>
@@ -153,8 +153,8 @@ export default function ApplicationForm() {
             <label>Anything else you want us to know? (Optional)</label><br />
             <textarea name="additional_info" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.additional_info} maxLength={500}></textarea> <br />
 
-            <label>ECHOHack cares greatly about the experience of our hackers. In a few words, what do you hope most to gain out of this event?</label><br />
-            <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.anticipation} maxLength={250} required></textarea> <br />
+            <label>ECHOHack cares greatly about the experience of our hackers. In a few words, what do you hope most to gain out of this event? (Optional)</label><br />
+            <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 250 characters." defaultValue={state?.anticipation} maxLength={250}></textarea> <br />
 
             <label>T-Shirt Size</label><br />
             <select name="shirt_size" className="bg-white text-black p-1" defaultValue={state?.shirt_size ?? ""} key={state?.shirt_size} required>
@@ -177,10 +177,10 @@ export default function ApplicationForm() {
                 <option value="Halal">Halal</option>
             </select> <br />
 
-            <label>Food Allergies</label><br />
+            <label>Food Allergies & Other Dietary Restrictions</label><br />
             <input type='text' name="allergies" className="bg-white text-black p-1" placeholder="Leave blank if none" defaultValue={state?.allergies} maxLength={50} /><br />
 
-            <input type="checkbox" name="publication_permission" required></input> <label>
+            <input type="checkbox" name="publication_permission" defaultChecked={state?.application_share_consent} required></input> <label>
                 I grant permission for ECHOHack to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHOHack 2027 for promotional and media purposes,
                 including but not limited to publications, websites, social media, and press releases.
             </label><br />
@@ -190,7 +190,7 @@ export default function ApplicationForm() {
             }
             <br /><label>We are currently in the process of partnering with MLH. The following 3 checkboxes are for this partnership. If we do not end up partnering with MLH, your information will not be shared.</label> <br /> <br />
 
-            <input type="checkbox" name="conduct_agreement" required></input> <label>
+            <input type="checkbox" name="conduct_agreement" defaultChecked={state?.conduct_agreement} required></input> <label>
                 I have read and agree to the {' '}
                 <Link
                     href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md"
@@ -199,7 +199,7 @@ export default function ApplicationForm() {
                 </Link>.
             </label><br />
 
-            <input type="checkbox" name="application_share_consent" required></input> <label>
+            <input type="checkbox" name="application_share_consent" defaultChecked={state?.application_share_consent} required></input> <label>
                 I authorize you to share my application/registration information with Major League Hacking for event administration, ranking, and administration
                 (including the creation of linked accounts on MLH and DEV ({''}
                 <Link
@@ -225,11 +225,11 @@ export default function ApplicationForm() {
                 </Link>.
             </label><br />
 
-            <input type="checkbox" name="comm_consent"></input> <label>
+            <input type="checkbox" name="comm_consent" defaultChecked={state?.comms_consent}></input> <label>
                 I authorize MLH + DEV to send me occasional emails about relevant events, career opportunities, and community announcements. (Optional)
             </label><br />
 
-            <input type="checkbox" name="eligibility_confirmation" required></input> <label>
+            <input type="checkbox" name="eligibility_confirmation" defaultChecked={state?.eligibility_confirmation} required></input> <label>
                 Please confirm that you are 18+ and a current college student.
             </label><br />
 

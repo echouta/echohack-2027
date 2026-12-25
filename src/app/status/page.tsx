@@ -33,7 +33,7 @@ export default async function StatusPage() {
             <ApplyHeader></ApplyHeader>
             <main className="min-h-screen flex flex-col items-center justify-center bg-blue-900">
                 <ApplicationStatus></ApplicationStatus>
-                <NavButton href="/apply" label="Apply" disabled={prevHackApp} hidden={prevHackApp}></NavButton>
+                <NavButton href="/apply" label="Apply" pendingLabel="Loading..." disabled={prevHackApp} hidden={prevHackApp}></NavButton>
             </main>
         </>
 
