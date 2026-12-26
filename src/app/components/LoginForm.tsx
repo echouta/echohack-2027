@@ -8,8 +8,8 @@ export default function LoginForm() {
     const [state, formAction, isPending] = useActionState(loginAction, initialState);
     return (
         <form action={formAction} className="bg-blue-950 p-2">
-            {state?.error && <p className="mt-4 text-red-300">{state.error}</p>}
             <label className="text-4xl font-bold">Login</label><br />
+            {state?.error && <p className="mt-4 text-red-300">{state.error}</p>}
 
             <label>Email</label><br />
             <input type="email" id="email" name="email" autoComplete="email" defaultValue={state?.email} required className="bg-white text-black p-1" /><br />

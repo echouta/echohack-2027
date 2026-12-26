@@ -11,7 +11,34 @@ export type LoginState = {
 
 export type ApplicationState = {
     error?: string;
-
+    first_name?: string;
+    last_name?: string;
+    phone_number?: string;
+    age?: number;
+    school?: string;
+    school_other?: string;
+    major?: string;
+    major_other?: string;
+    grad_year?: string;
+    level_of_study?: string;
+    country?: string;
+    gender?: string;
+    gender_other?: string;
+    race?: string[] | FormDataEntryValue[];
+    race_other?: string;
+    hackathons_attended?: string;
+    resume?: string | File; // verify this
+    additional_links?: string;
+    additional_info?: string;
+    dietary_restrictions?: string;
+    shirt_size?: string;
+    allergies?: string;
+    anticipation?: string;
+    conduct_agreement?: boolean;
+    publication_permission?: boolean;
+    application_share_consent?: boolean;
+    eligibility_confirmation?: boolean;
+    comms_consent?: boolean;
 }
 
 export async function loginAction(prevState: LoginState, formData: FormData): Promise<LoginState> {
@@ -39,14 +66,24 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
     });
 
     if (authError) {
+        if (authError?.code === 'email_not_confirmed') {
+            // Resend email
+            await supabase.auth.resend({
+                type: 'signup',
+                email,
+            })
+            return {
+                error: "The email linked to this account has not been verified. Please check your inbox.",
+                email
+            };
+        }
         return { error: authError.message, email };
     }
 
-    redirect('/dashboard')
+    redirect('/status')
 }
 
 export async function registerAction(prevState: LoginState, formData: FormData) {
-
     const email = formData.get("email")?.toString().trim() ?? "";
     const password = formData.get("password")?.toString() ?? "";
     const confirmPassword = formData.get("confirm_password")?.toString() ?? "";
@@ -70,8 +107,8 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
         }
     }
     // TODO: Password standardization (8-32 chars, etc.)
-    // TODO: Email confirmation
-
+    // TODO: Redirect to some "check your email" page 
+    // (ideally provide some "account activation link")
     const supabase = await createClient();
     const origin = (await headers()).get('origin');
 
@@ -90,6 +127,150 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
     redirect('/dashboard'); // throws, so no return needed
 }
 
+export async function logoutAction() {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
+    redirect('/login')
+}
+
 export async function applyAction(prevState: ApplicationState, formData: FormData): Promise<ApplicationState> {
-    redirect("/")
+    function returnFormData(message: string) {
+        return {
+            error: message,
+            first_name: first_name,
+            last_name: last_name,
+            phone_number: phone_number,
+            age: age,
+            school: school,
+            school_other: school_other,
+            major: major,
+            major_other: major_other,
+            grad_year: grad_year,
+            level_of_study: level_of_study,
+            country: country,
+            gender: gender,
+            gender_other: gender_other,
+            race: race,
+            race_other: race_other,
+            hackathons_attended: hackathons_attended,
+            resume: resume, // verify this
+            additional_links: additional_links,
+            additional_info: additional_info,
+            dietary_restrictions: dietary_restrictions,
+            shirt_size: shirt_size,
+            allergies: allergies,
+            anticipation: anticipation,
+            publication_permission: publication_permission,
+            application_share_consent: application_share_consent,
+            eligibility_confirmation: eligibility_confirmation,
+            conduct_agreement: conduct_agreeement,
+            comms_consent: comms_consent,
+        }
+    }
+
+
+    function normalizeName(str: string): string {
+        // capitalize first letter, force all other letters to lowercase
+        if (!str) { return str }
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    }
+
+
+    const first_name = normalizeName(formData.get("first_name")?.toString().trim() ?? "");
+    const last_name = normalizeName(formData.get("last_name")?.toString().trim() ?? "");
+    const age = Number(formData.get("age"))
+    const phone_number = formData.get("phone_number")?.toString().trim() ?? "";
+    const school = formData.get("school")?.toString().trim() ?? "";
+    const school_other = formData.get("school_other")?.toString().trim() ?? "";
+    const major = formData.get("major")?.toString().trim() ?? "";
+    const major_other = formData.get("major_other")?.toString().trim() ?? "";
+    const grad_year = formData.get("grad_year")?.toString().trim() ?? "";
+    const level_of_study = formData.get("level_of_study")?.toString().trim() ?? "";
+    const country = formData.get("country")?.toString().trim() ?? "";
+    const gender = formData.get("gender")?.toString().trim() ?? "";
+    const gender_other = formData.get("gender_other")?.toString().trim() ?? "";
+    const race = formData.getAll("race").map(String); // checkboxes
+    const race_other = formData.get("race_other")?.toString().trim() ?? "";
+    const hackathons_attended = formData.get("hackathons_attended")?.toString().trim() ?? "";
+    const resume = formData.get('resume') as File; //file input, tbd
+    const additional_links = formData.get("additional_links")?.toString().trim() ?? ""; // optional
+    const additional_info = formData.get("additional_info")?.toString().trim() ?? ""; // optional
+    const anticipation = formData.get("anticipation")?.toString().trim() ?? "";
+    const shirt_size = formData.get("shirt_size")?.toString().trim() ?? "";
+    const dietary_restrictions = formData.get("dietary_restrictions")?.toString().trim() ?? ""; // Assume None
+    const allergies = formData.get("allergies")?.toString().trim() ?? ""; // optional
+    // checkboxes
+    const publication_permission = formData.get('publication_permission') === 'on';
+    const conduct_agreeement = formData.get('conduct_agreement') === 'on';
+    const application_share_consent = formData.get('application_share_consent') === 'on';
+    const eligibility_confirmation = formData.get('eligibility_confirmation') === 'on';
+    const comms_consent = formData.get('comm_consent') === 'on';
+
+    // TODO: add null and other data verification checks
+    // TODO: standardize first & last names, make sure first char is capitalized and rest are lowercase
+    // TODO: if race is empty, assume "Prefer not to answer"
+
+    // test fake error
+    if (anticipation === "debug") { return returnFormData("error: debug test") }
+
+    const supabase = await createClient()
+    // redirect to login if not logged in (already covered but just in case)
+    // TODO: throw error if user already has a hacker submission; implement this last
+    const {
+        data: { user },
+        error: authError,
+    } = await supabase.auth.getUser();
+    if (authError || !user) {
+        throw new Error("Unauthorized: You must be logged in.");
+    }
+    const user_id = user.id
+    // file operation
+    let filePath: string = "" // sure hope using let doesn't lead to anything down the line
+    if (resume && resume.size !== 0) {
+        const fileExt = resume.name.split('.').pop()
+        filePath = `${user_id}/${Date.now()}.${fileExt}`
+        const { error: uploadError } = await supabase.storage
+            .from('resume_files')
+            .upload(filePath, resume)
+        if (uploadError) {
+            return returnFormData(uploadError.message)
+        }
+        // skipping public url since bucket should be private
+        // push data
+    }
+
+    const { data, error } = await supabase
+        .from('hacker_applications')
+        .insert([{
+            user_id: user_id,
+            first_name: first_name,
+            last_name: last_name,
+            phone_number: phone_number,
+            age: age,
+            school: school,
+            school_other: school_other,
+            major: major,
+            major_other: major_other,
+            grad_year: grad_year,
+            level_of_study: level_of_study,
+            country: country,
+            gender: gender,
+            gender_other: gender_other,
+            race: race,
+            race_other: race_other,
+            hackathons_attended: hackathons_attended,
+            resume: filePath,
+            additional_links: additional_links,
+            additional_info: additional_info,
+            dietary_restrictions: dietary_restrictions,
+            shirt_size: shirt_size,
+            allergies: allergies,
+            anticipation: anticipation,
+            comms_consent: comms_consent
+        }])
+    if (error) {
+        console.error("error inserting row:", error.message)
+        return returnFormData(error.message)
+    }
+    redirect("/status")
 }
