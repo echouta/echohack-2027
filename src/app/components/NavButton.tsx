@@ -1,5 +1,7 @@
 'use client';
 
+// for use in server pages
+
 import { useLinkStatus } from 'next/link';
 import Link from 'next/link';
 

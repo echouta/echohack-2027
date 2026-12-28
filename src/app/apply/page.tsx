@@ -5,8 +5,6 @@ import ApplicationForm from "../components/ApplicationForm";
 import ApplyHeader from "../components/ApplyHeader";
 import NavButton from "../components/NavButton";
 
-// TODO: disable access if not logged in & verified
-
 export const instant = false
 
 export default async function ApplicationPage() {

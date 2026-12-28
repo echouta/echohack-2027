@@ -15,7 +15,6 @@ export default function DashboardPage() {
 }
 
 // The per-person part: reads cookies, so it runs fresh for each visitor
-// UserInfo Date.now() unstable despite await statements
 async function UserInfo() {
   await connection();
   const supabase = await createClient();

@@ -206,21 +206,20 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
     const eligibility_confirmation = formData.get('eligibility_confirmation') === 'on';
     const comms_consent = formData.get('comm_consent') === 'on';
 
-    // TODO: add null and other data verification checks
-    // TODO: standardize first & last names, make sure first char is capitalized and rest are lowercase
-    // TODO: if race is empty, assume "Prefer not to answer"
+    // NOTE: if race is empty, assume "Prefer not to answer"
+    // optional: add null and other data verification checks
 
     // test fake error
     if (anticipation === "debug") { return returnFormData("error: debug test") }
 
     const supabase = await createClient()
-    // redirect to login if not logged in (already covered but just in case)
-    // TODO: throw error if user already has a hacker submission; implement this last
+
     const {
         data: { user },
         error: authError,
     } = await supabase.auth.getUser();
     if (authError || !user) {
+        // TODO: redirect to login if not logged in (already covered but just in case)
         throw new Error("Unauthorized: You must be logged in.");
     }
     const user_id = user.id
@@ -273,4 +272,22 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
         return returnFormData(error.message)
     }
     redirect("/status")
+}
+
+export async function loggedInRedirect() {
+    /*
+        TODO: Finish this
+        This function is meant for logged-in users to be redirected to either the dashboard or the status page
+        depending on if they've been accepted into a role or what kind of application they have.
+        If they've been accepted to a role, then they will be redirected to their respective dashboard.
+        If they've not been accepted to a role & they have one or more applications, then the priority is as follows:
+            - Mentor, Volunteer, Hacker
+    */
+    const supabase = await createClient()
+    // NOTE: Date.now() pre-render problem (again)
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (user) {
+        redirect('/status')
+    }
+    else if (authError) { console.log(authError) }
 }
