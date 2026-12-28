@@ -1,16 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from 'next/link'
 import LoginForm from "@/app/components/LoginForm";
 
+// TODO: make this and register server pages
 // TODO: Instant redirect to status or dashboard if logged in
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    async function fetchUser() {
+      const supabase = createClient()
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (user) { router.push('/status') }
+    }
+    fetchUser()
+  }
+  )
+
+
+
 
   // NOTE: this function and rounter are unused;
   // they are meant to be the method of redirect *if* using a button instead of a link
