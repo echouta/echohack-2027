@@ -8,8 +8,12 @@ const TILT = -36;
 const TURN = -45;
 
 const FONT = "var(--font-craze)";
-const outline = {
-  WebkitTextStroke: "1px #000",
+const outlineP = {
+  WebkitTextStroke: "1px var(--accent)",
+} as const;
+
+const outlineS = {
+  WebkitTextStroke: "1px var(--color-black)",
 } as const;
 
 interface Parts {
@@ -76,7 +80,7 @@ function Unit({ value, label, size }: { value: number; label: string; size: numb
           lineHeight: 1,
           color: "#fff",
           textShadow: "4px 4px 0 var(--accent)",
-          ...outline,
+          ...outlineP,
         }}
       >
         {text.split("").map((c, i) => (
@@ -90,7 +94,7 @@ function Unit({ value, label, size }: { value: number; label: string; size: numb
           fontSize: Math.max(11, size * 0.3),
           textTransform: "uppercase",
           color: "#fff",
-          ...outline,
+          ...outlineS,
         }}
       >
         {label}

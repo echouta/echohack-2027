@@ -7,9 +7,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/components/loading";
 
-import applyHack from "@/assets/images/participate/apply.png"
-import applyVolunteer from "@/assets/images/participate/volunteer.png"
-import applyMentor from "@/assets/images/participate/mentor.png"
+import applyHack from "@/assets/images/participate/apply.webp"
+import applyVolunteer from "@/assets/images/participate/volunteer.webp"
+import applyMentor from "@/assets/images/participate/mentor.webp"
 
 const LOADING_MS = 2000; // extra wait for showing off
 

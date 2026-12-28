@@ -2,14 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { assetSrc } from "./assets";
-
-const ASSET_EXT: "png" | "svg" = "png";
-
-const placeholderSrc = (p: Placeholder) =>
-  `https://examples.motion.dev/photos/app-store/${p}.jpg`;
-
-
+import { assetSrc } from "@/app/components/assets";
 
 type Placeholder = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h";
 

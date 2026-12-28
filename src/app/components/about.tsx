@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { assetSrc } from "./assets";
+import { assetSrc } from "@/app/components/assets";
 
 interface Tab {
   id: string;

@@ -7,16 +7,25 @@ import {
   useMotionValue,
   type MotionValue,
 } from "motion/react";
+
 import Countdown from "./countdown";
-import { useServerCountdown, UNLOCK_WINDOW_MS } from "../hooks/useServerCountdown";
-import themedLogo from "@/assets/images/logos/echo-hack_27_logo.png";
+import { useServerCountdown, UNLOCK_WINDOW_MS } from "@/app/hooks/useServerCountdown";
+
+import themedLogo from "@/assets/images/logos/echohack-27.svg";
 import plainLogo from "@/assets/images/logos/echohack.svg";
 
 const S = 160;
 const H = S / 2;
 const TURN = -45;
 const FONT = "var(--font-craze)";
-const outline = { WebkitTextStroke: "0.1px #000" } as const;
+
+const outlineP = {
+  WebkitTextStroke: "1px var(--accent)",
+} as const;
+
+const outlineS = {
+  WebkitTextStroke: "0.5px var(--color-black)",
+} as const;
 
 const FORCE_THEME: boolean | null = null;
 
@@ -35,7 +44,6 @@ function Face({ turn, axis = "Y", bg, fade, children }: {
           position: "absolute", inset: 0, z: H, opacity: fade, background: bg, border: "1px solid #000",
           display: "flex", alignItems: "center", justifyContent: "center",
           fontFamily: FONT, fontWeight: 700, fontSize: 96, color: "#fff", userSelect: "none",
-          ...outline,
         }}
       >
         {children}
@@ -169,19 +177,19 @@ export default function Intro({ docked, onDock }: {
       <h1
         style={{
           margin: 0, fontFamily: FONT, fontWeight: 700, lineHeight: 1, color: "#fff",
-          fontSize: "clamp(2.2rem, 8vw, 3rem)", textAlign: "center",
-          textShadow: "6px 6px 0 var(--accent)", ...outline,
+          fontSize: "clamp(3rem, 8vw, 3.6rem)", textAlign: "center",
+          textShadow: "6px 6px 0 var(--accent)", ...outlineP,
         }}
       >
         ECHOHack 2027
       </h1>
-      <span style={{ fontFamily: "var(--font-thezore)", fontSize: "0.75rem", marginTop: 6 }}>
-        Save the date
+      <span style={{ fontFamily: "var(--font-thezore)", fontSize: "clamp(1rem, 8vw, 1.25rem)", marginTop: 2}}>
+        Presented by Title Sponsor
       </span>
       <span
         style={{
           fontFamily: FONT, fontWeight: 700, fontSize: "1.5rem", color: "#fff",
-          textShadow: "4px 4px 0 var(--accent)", ...outline,
+          textShadow: "4px 4px 0 var(--accent)", marginTop: 12, ...outlineS,
         }}
       >
         April 10, 2027
