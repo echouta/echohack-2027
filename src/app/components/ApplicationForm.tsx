@@ -22,7 +22,7 @@ export default function ApplicationForm() {
     const [fileName, setFileName] = useState<string>("No file chosen");
     const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        // TODO: reset this to no file chosen upon failure
+        // TODO: reset this to no file chosen upon server failure
         // NOTE: file metadata cannot be stored on client unfortunately
         setFileName(file ? file.name : "No file chosen");
     };
@@ -138,7 +138,7 @@ export default function ApplicationForm() {
 
             <div>
                 <label>Resume</label><br />
-                <input type="file" id="file-upload" name="resume" className="sr-only" ref={fileInputRef} onChange={handleFileChange} accept=".pdf"></input>
+                <input type="file" id="file-upload" name="resume" className="sr-only" ref={fileInputRef} onChange={handleFileChange} accept=".pdf" required></input>
                 <button type="button" className="cursor-pointer inline-block rounded-lg bg-white px-6 py-3 m-1 font-semibold text-blue-900 hover:bg-blue-100 transition"
                     onClick={() => fileInputRef.current?.click()}>Choose File</button>
                 <span>{fileName}</span><br />
