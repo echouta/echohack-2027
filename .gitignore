@@ -42,3 +42,6 @@ next-env.d.ts
 
 #bun
 bun.lock
+
+#concepts and archived sketches
+/src/assets/images/concepts/
