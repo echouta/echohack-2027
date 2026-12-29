@@ -66,6 +66,7 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
     });
 
     if (authError) {
+        console.log(authError)
         if (authError?.code === 'email_not_confirmed') {
             // Resend email
             await supabase.auth.resend({
@@ -74,6 +75,12 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
             })
             return {
                 error: "The email linked to this account has not been verified. Please check your inbox.",
+                email
+            };
+        }
+        else if (authError?.code === 'invalid_credentials') {
+            return {
+                error: "Incorrect username or password.",
                 email
             };
         }
