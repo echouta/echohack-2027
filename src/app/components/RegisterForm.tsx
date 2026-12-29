@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { registerAction, LoginState } from "@/actions";
+import PasswordInput from "./PasswordInput";
 
 export default function RegisterForm() {
     const initialState: LoginState = {};
@@ -11,18 +12,18 @@ export default function RegisterForm() {
             <label className="text-4xl font-bold">Register</label><br />
             {state?.error && <p className="mt-4 text-red-300">{state.error}</p>}
             <label>Email</label><br />
-            <input required type="email" name="email" className="bg-white text-black p-1" /><br />
+            <input required type="email" name="email" className="bg-white text-black p-1" defaultValue={state.email} maxLength={254} /><br />
 
             <label>Password</label><br />
-            <input required type="password" name="password" className="bg-white text-black p-1" /><br />
+            <PasswordInput form_name="password" /><br />
 
             <label>Confirm Password</label><br />
-            <input required type="password" name="confirm_password" className="bg-white text-black p-1" /><br />
+            <PasswordInput form_name="confirm_password" /><br />
 
             <div id="passwordCheck">
                 <label>Password must:</label><br />
                 <li>Be 8-32 characters</li>
-                <li>Inclue a lowercase character</li>
+                <li>Include a lowercase character</li>
                 <li>Include an uppercase character</li>
                 <li>Include a number</li>
                 <li>Include a special character</li>

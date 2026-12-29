@@ -4,10 +4,6 @@ import LoginForm from "@/app/components/LoginForm";
 import GithubAuthButton from "../components/GithubAuthButton";
 import GoogleAuthButton from "../components/GoogleAuthButton";
 
-
-// TODO: make this and register server pages
-// TODO: Instant redirect to status or dashboard if logged in
-//  - In addition, make a special server action to choose between status & dashboard
 /*
   TODO: Use query strings for hackers, mentors, and volunteers
   Don't worry too much about admins; those will be predetermined by us organizers

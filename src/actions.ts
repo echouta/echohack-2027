@@ -106,7 +106,39 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
             email
         }
     }
-    // TODO: Password standardization (8-32 chars, etc.)
+    if ((password.length < 8) || (password.length > 32)) {
+        return {
+            error: "Password length must be between 8 and 32 characters.",
+            email
+        }
+    }
+    if (!/[A-Z]/.test(password)) {
+        return {
+            error: "Password must contain at least one uppercase character.",
+            email
+        }
+    }
+    if (!/[a-z]/.test(password)) {
+        return {
+            error: "Password must contain at least one lowercase character.",
+            email
+        }
+    }
+    if (!/\d/.test(password)) {
+        return {
+            error: "Password must contain at least one numeric character (0-9).",
+            email
+        }
+    }
+    if (!/[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/.test(password)) {
+        return {
+            error: "Password must contain at least one special character.",
+            email
+        }
+    }
+
+    //if (true) { return { error: "password valid", email } } //test
+
     // TODO: Redirect to some "check your email" page 
     // (ideally provide some "account activation link")
     const supabase = await createClient();
@@ -219,8 +251,8 @@ export async function applyAction(prevState: ApplicationState, formData: FormDat
         error: authError,
     } = await supabase.auth.getUser();
     if (authError || !user) {
-        // TODO: redirect to login if not logged in (already covered but just in case)
-        throw new Error("Unauthorized: You must be logged in.");
+        redirect("/login")
+        //throw new Error("Unauthorized: You must be logged in.");
     }
     const user_id = user.id
     // file operation
@@ -289,5 +321,5 @@ export async function loggedInRedirect() {
     if (user) {
         redirect('/status')
     }
-    else if (authError) { console.log(authError) }
+    //else if (authError) { console.log(authError) }
 }
