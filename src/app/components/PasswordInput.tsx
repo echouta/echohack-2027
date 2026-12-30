@@ -4,11 +4,12 @@ import { useState } from "react"
 
 interface PasswordProps {
     form_name: string
+    required?: boolean
 }
 
 
 
-export default function PasswordInput({ form_name }: PasswordProps) {
+export default function PasswordInput({ form_name, required }: PasswordProps) {
     const [toggled, setToggled] = useState(false); // change data type later
     return (
         <div>
@@ -18,7 +19,7 @@ export default function PasswordInput({ form_name }: PasswordProps) {
                 name={form_name}
                 id={form_name}
                 autoComplete="current-password"
-                required
+                required={required ?? true}
             />
             <button
                 className="rounded-lg bg-white px-3 py-2 m-1 font-semibold text-blue-900 hover:bg-blue-100"

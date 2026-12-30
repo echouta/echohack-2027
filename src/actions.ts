@@ -3,10 +3,26 @@
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server';
+import z, { validate } from 'zod';
+import { treeifyError } from 'zod';
 
 export type LoginState = {
-    error?: string;
     email?: string;
+    error?: string;
+    errors?: { // zod testing
+        email?: string[];
+        password?: string[];
+    }
+    message?: string | null; // more zod
+}
+
+export type RegisterState = {
+    email?: string;
+    errors?: {
+        email?: string[];
+        password?: string[];
+        confirm_password?: string[];
+    }
 }
 
 export type ApplicationState = {
@@ -42,6 +58,28 @@ export type ApplicationState = {
 }
 
 export async function loginAction(prevState: LoginState, formData: FormData): Promise<LoginState> {
+
+    const FormSchema = z.object({
+        email: z.string({
+            error: "email error"
+        }).trim().min(1, "Email field is required"),
+        password: z.string({
+            error: "password error"
+        }).trim().min(1, "Password is required")
+    })
+
+    const validatedFields = FormSchema.safeParse({
+        email: formData.get("email"),
+        password: formData.get("password")
+    })
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors, //NOTE: address deprecation
+            message: "Missing fields"
+        }
+    }
+
+    /*
     const email = formData.get("email")?.toString().trim() ?? "";
     const password = formData.get("password")?.toString() ?? "";
 
@@ -57,7 +95,9 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
             email
         }
     }
-
+    */
+    const email = validatedFields.data.email
+    const password = validatedFields.data.password
     const supabase = await createClient();
 
     const { error: authError } = await supabase.auth.signInWithPassword({
@@ -80,7 +120,7 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
         }
         else if (authError?.code === 'invalid_credentials') {
             return {
-                error: "Incorrect username or password.",
+                message: "Incorrect username or password.",
                 email
             };
         }
