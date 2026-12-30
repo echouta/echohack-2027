@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { loginAction, LoginState } from "@/actions";
 import PasswordInput from "./PasswordInput";
+import Link from "next/link";
 
 // i might be able to export this as a proper jsx component
 
@@ -48,7 +49,8 @@ export default function LoginForm() {
                 disabled={isPending}
             >
                 {isPending ? 'Signing in...' : 'Sign In'}
-            </button>
+            </button><br />
+            <Link href={""}>Forgot password?</Link>
         </form>
     );
 }
