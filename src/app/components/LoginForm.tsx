@@ -33,7 +33,7 @@ export default function LoginForm() {
             <br />
 
             <label>Password</label><br />
-            <PasswordInput form_name="password" required={false} />
+            <PasswordInput form_name="password" ariaDescribedBy="password-error" />
             <div id="password-error" aria-live="polite" aria-atomic="true">
                 {state.errors?.password && state.errors.password.map((error: string) => (
                     <p className="mt-2 text-sm text-red-500" key={error}>

@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server';
 import z, { validate } from 'zod';
-import { treeifyError } from 'zod';
+import { treeifyError } from 'zod'; // undeprecates flatten()
 
 export type LoginState = {
     email?: string;
@@ -23,6 +23,7 @@ export type RegisterState = {
         password?: string[];
         confirm_password?: string[];
     }
+    message?: string | null
 }
 
 export type ApplicationState = {
@@ -60,9 +61,10 @@ export type ApplicationState = {
 export async function loginAction(prevState: LoginState, formData: FormData): Promise<LoginState> {
 
     const FormSchema = z.object({
-        email: z.string({
-            error: "email error"
-        }).trim().min(1, "Email field is required"),
+        email: z.email({
+            error: "Email field is required.",
+            abort: true
+        }).trim().min(1, "Email field is required."),
         password: z.string({
             error: "password error"
         }).trim().min(1, "Password is required")
@@ -74,28 +76,12 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
     })
     if (!validatedFields.success) {
         return {
+            email: formData.get("email")?.toString().trim(),
             errors: validatedFields.error.flatten().fieldErrors, //NOTE: address deprecation
             message: "Missing fields"
         }
     }
 
-    /*
-    const email = formData.get("email")?.toString().trim() ?? "";
-    const password = formData.get("password")?.toString() ?? "";
-
-    if (!email) {
-        return {
-            error: "Email is required",
-            email
-        }
-    }
-    if (!password.trim()) {
-        return {
-            error: "Password is required",
-            email
-        }
-    }
-    */
     const email = validatedFields.data.email
     const password = validatedFields.data.password
     const supabase = await createClient();
@@ -114,7 +100,7 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
                 email,
             })
             return {
-                error: "The email linked to this account has not been verified. Please check your inbox.",
+                message: "The email linked to this account has not been verified. Please check your inbox.",
                 email
             };
         }
@@ -130,60 +116,53 @@ export async function loginAction(prevState: LoginState, formData: FormData): Pr
     redirect('/status')
 }
 
-export async function registerAction(prevState: LoginState, formData: FormData) {
-    const email = formData.get("email")?.toString().trim() ?? "";
-    const password = formData.get("password")?.toString() ?? "";
-    const confirmPassword = formData.get("confirm_password")?.toString() ?? "";
+export async function registerAction(prevState: RegisterState, formData: FormData): Promise<RegisterState> {
+    const specialChars = new RegExp("[/!#$%&()*+,.:;<=>?@[\\\\\\]^_`{|}~'\"-]")
+    const FormSchema = z.object({
+        email: z.email({
+            error: "Email field is required.",
+            abort: true
+        }).trim().min(1, { error: "Email field is required.", abort: true }),
+        password: z.string({
+            error: "password error"
+        }).trim()
+            .min(8, { error: "Password must be at least 8 characters.", abort: true })
+            .max(32, { error: "Password must be at most 32 characters.", abort: true })
+            .regex(/[a-z]/, { error: "Password must contain at least one lowercase character.", abort: true })
+            .regex(/[A-Z]/, { error: "Password must contain at least one uppercase character.", abort: true })
+            .regex(/[\d]/, { error: "Password must contain at least one numeric character (0-9).", abort: true })
+            .regex(specialChars, { error: "Password must contain at least one special character. (e.g. # & *)", abort: true }),
+        confirmPassword: z.string({
+            error: "password error"
+        }).trim().min(1, { error: "Confirm password field is required", abort: true })
+    }).refine((data) => data.password === data.confirmPassword, {
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
+        when(payload) {
+            return z.object({
+                password: z.string(),
+                confirmPassword: z.string(),
+            }).safeParse(payload.value).success
+        }
+    })
 
-    if (!email) {
+    const validatedFields = FormSchema.safeParse({
+        email: formData.get("email"),
+        password: formData.get("password"),
+        confirmPassword: formData.get("confirm_password")
+    })
+    if (!validatedFields.success) {
         return {
-            error: "Email is required",
-            email
-        }
-    }
-    if (!password.trim()) {
-        return {
-            error: "Password is required",
-            email
-        }
-    }
-    if (password !== confirmPassword) {
-        return {
-            error: "Password must be the same as confirm password",
-            email
-        }
-    }
-    if ((password.length < 8) || (password.length > 32)) {
-        return {
-            error: "Password length must be between 8 and 32 characters.",
-            email
-        }
-    }
-    if (!/[A-Z]/.test(password)) {
-        return {
-            error: "Password must contain at least one uppercase character.",
-            email
-        }
-    }
-    if (!/[a-z]/.test(password)) {
-        return {
-            error: "Password must contain at least one lowercase character.",
-            email
-        }
-    }
-    if (!/\d/.test(password)) {
-        return {
-            error: "Password must contain at least one numeric character (0-9).",
-            email
-        }
-    }
-    if (!/[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/.test(password)) {
-        return {
-            error: "Password must contain at least one special character.",
-            email
+            email: formData.get("email")?.toString().trim(),
+            errors: validatedFields.error.flatten().fieldErrors, //NOTE: address deprecation
+            message: "Registry failed.",
         }
     }
 
+
+    const email = validatedFields.data.email
+    const password = validatedFields.data.password
+    const confirmPassword = validatedFields.data.confirmPassword
     //if (true) { return { error: "password valid", email } } //test
 
     // TODO: Redirect to some "check your email" page 
@@ -200,7 +179,10 @@ export async function registerAction(prevState: LoginState, formData: FormData) 
     });
 
     if (authError) {
-        return { error: authError.message, email };
+        return {
+            message: authError.message,
+            email
+        };
     }
 
     redirect('/dashboard'); // throws, so no return needed
