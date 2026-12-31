@@ -194,6 +194,14 @@ export async function logoutAction() {
     redirect('/login')
 }
 
+export async function requestPasswordChange() {
+    const supabase = await createClient()
+    const { data, error } = await supabase.auth.resetPasswordForEmail('valid.email@supabase.io', {
+        //redirectTo: `${window.location.origin}/update-password`,
+        redirectTo: "/update-password"
+    })
+}
+
 export async function applyAction(prevState: ApplicationState, formData: FormData): Promise<ApplicationState> {
     function returnFormData(message: string) {
         return {

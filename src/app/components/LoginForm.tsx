@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from "react";
-import { loginAction, LoginState } from "@/actions";
+import { loginAction, LoginState, requestPasswordChange } from "@/actions";
 import PasswordInput from "./PasswordInput";
 import Link from "next/link";
 
@@ -50,7 +50,7 @@ export default function LoginForm() {
             >
                 {isPending ? 'Signing in...' : 'Sign In'}
             </button><br />
-            <Link href={""}>Forgot password?</Link>
+            <Link href="/update-password">Forgot password?</Link>
         </form>
     );
 }

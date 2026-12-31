@@ -1,21 +1,15 @@
 'use client';
-// 
+
 import { useState, useActionState, ChangeEvent, useRef } from "react";
 import { ApplicationState, applyAction } from "@/actions";
 import CSVOptions from "./CSVOptions";
 import Link from "next/link";
+import NumberInput from "./NumberInput";
 
 export default function ApplicationForm() {
     const initialState: ApplicationState = {};
     const [state, formAction, isPending] = useActionState(applyAction, initialState)
     // TODO: If state has error, scroll up to the top
-
-    // age number select state
-    const [age, setAge] = useState<number | "">("");
-    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-        const val = e.target.value;
-        setAge(val === "" ? "" : Number(val));
-    };
 
     // resume file state
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -50,7 +44,7 @@ export default function ApplicationForm() {
 
 
             <label>Age</label><br />
-            <input type='number' name="age" className="bg-white text-black p-1" id="age" min="1" max="100" step="1" value={age ?? ''} onChange={handleChange} required /><br />
+            <NumberInput form_name="age" /><br />
 
             <label>Phone Number</label><br />
             <input type='tel' name="phone_number" className="bg-white text-black p-1" autoComplete="tel" defaultValue={state?.phone_number} maxLength={20} required /><br />
@@ -143,7 +137,7 @@ export default function ApplicationForm() {
                     onClick={() => fileInputRef.current?.click()}>Choose File</button>
                 <span>{fileName}</span><br />
                 <label>PDF only, 4 MB max</label><br />
-                <label>Companies will use this resume to offer interviews for internships and full-time positions.</label><br />
+                <label>Select ECHO-HACK partners have the option to review participant resumes and CVs, including yours, to offer interviews for internships and full-time positions.</label><br />
             </div>
 
 
@@ -166,19 +160,14 @@ export default function ApplicationForm() {
                 <option value="XL">XL</option>
             </select> <br />
 
-            <label>Dietary Restrictions</label><br />
-            <select name="dietary_restrictions" className="bg-white text-black p-1" defaultValue={state?.dietary_restrictions ?? ""} key={state?.dietary_restrictions} required>
-                <option value="" disabled>Select an option...</option>
-                <option value="None">None</option>
-                <option value="Vegetarian">Vegeterian</option>
-                <option value="Vegan">Vegan</option>
-                <option value="Celiac Disease">Celiac Disease</option>
-                <option value="Kosher">Kosher</option>
-                <option value="Halal">Halal</option>
-            </select> <br />
+            <label>Food Allergies & Dietary Restrictions</label><br />
+            <textarea name="dietary_restrictions" className="bg-white text-black p-1" placeholder="Max 250 characters. Leave blank if none." defaultValue={state?.dietary_restrictions} maxLength={250}></textarea> <br />
 
-            <label>Food Allergies & Other Dietary Restrictions</label><br />
-            <input type='text' name="allergies" className="bg-white text-black p-1" placeholder="Leave blank if none" defaultValue={state?.allergies} maxLength={50} /><br />
+            <div>
+                <label>ECHO-HACK plans to provide certain hardware that can be bought with points. Please select the amount of items that you would be interested in. (Optional)</label> <br />
+                <label>hardware_1</label><br />
+                <NumberInput form_name="hardware_1" />
+            </div> <br />
 
             <input type="checkbox" name="publication_permission" defaultChecked={state?.application_share_consent} required></input> <label>
                 I grant permission for ECHOHack to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHOHack 2027 for promotional and media purposes,
