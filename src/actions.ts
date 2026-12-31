@@ -26,6 +26,22 @@ export type RegisterState = {
     message?: string | null
 }
 
+export type RequestPasswordChangeState = {
+    email?: string;
+    errors?: {
+        email?: string[];
+    }
+    message?: string | null
+}
+
+export type PasswordChangeState = {
+    errors?: {
+        password?: string[];
+        confirm_password?: string[];
+    }
+    message?: string | null
+}
+
 export type ApplicationState = {
     error?: string;
     first_name?: string;
@@ -185,7 +201,7 @@ export async function registerAction(prevState: RegisterState, formData: FormDat
         };
     }
 
-    redirect('/dashboard'); // throws, so no return needed
+    redirect('/email-registered'); // throws, so no return needed
 }
 
 export async function logoutAction() {
@@ -194,12 +210,85 @@ export async function logoutAction() {
     redirect('/login')
 }
 
-export async function requestPasswordChange() {
-    const supabase = await createClient()
-    const { data, error } = await supabase.auth.resetPasswordForEmail('valid.email@supabase.io', {
-        //redirectTo: `${window.location.origin}/update-password`,
-        redirectTo: "/update-password"
+export async function requestPasswordChange(prevState: RequestPasswordChangeState, formData: FormData): Promise<RequestPasswordChangeState> {
+    const FormSchema = z.object({
+        email: z.email({
+            error: "Email field is required.",
+            abort: true
+        }).trim().min(1, { error: "Email field is required.", abort: true })
     })
+
+    const validatedFields = FormSchema.safeParse({
+        email: formData.get("email"),
+    })
+    if (!validatedFields.success) {
+        return {
+            email: formData.get("email")?.toString().trim(),
+            errors: validatedFields.error.flatten().fieldErrors, //NOTE: address deprecation
+            message: "",
+        }
+    }
+    const email = validatedFields.data.email
+    const supabase = await createClient()
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+        //redirectTo: `${window.location.origin}/update-password`,
+    })
+    if (error) {
+        return {
+            email: email,
+            message: error.message
+        }
+    }
+    return {
+        message: "An email for resetting the password linked to this account has been sent."
+    }
+}
+
+export async function changePassword(prevState: PasswordChangeState, formData: FormData): Promise<PasswordChangeState> {
+    const specialChars = new RegExp("[/!#$%&()*+,.:;<=>?@[\\\\\\]^_`{|}~'\"-]")
+    const FormSchema = z.object({
+        password: z.string({
+            error: "password error"
+        }).trim()
+            .min(8, { error: "Password must be at least 8 characters.", abort: true })
+            .max(32, { error: "Password must be at most 32 characters.", abort: true })
+            .regex(/[a-z]/, { error: "Password must contain at least one lowercase character.", abort: true })
+            .regex(/[A-Z]/, { error: "Password must contain at least one uppercase character.", abort: true })
+            .regex(/[\d]/, { error: "Password must contain at least one numeric character (0-9).", abort: true })
+            .regex(specialChars, { error: "Password must contain at least one special character. (e.g. # & *)", abort: true }),
+        confirmPassword: z.string({
+            error: "password error"
+        }).trim().min(1, { error: "Confirm password field is required", abort: true })
+    }).refine((data) => data.password === data.confirmPassword, {
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
+        when(payload) {
+            return z.object({
+                password: z.string(),
+                confirmPassword: z.string(),
+            }).safeParse(payload.value).success
+        }
+    })
+
+    const validatedFields = FormSchema.safeParse({
+        password: formData.get("password"),
+        confirmPassword: formData.get("confirm_password")
+    })
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors, //NOTE: address deprecation
+            message: "Password failed.",
+        }
+    }
+    const password = validatedFields.data.password
+    const supabase = await createClient()
+    const { data, error } = await supabase.auth.updateUser({ password: password })
+    if (error) {
+        return {
+            message: error.message
+        }
+    }
+    redirect("/login")
 }
 
 export async function applyAction(prevState: ApplicationState, formData: FormData): Promise<ApplicationState> {

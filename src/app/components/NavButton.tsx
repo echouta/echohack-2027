@@ -30,8 +30,8 @@ export default function NavButton({ href, label, disabled, hidden, className, pe
         <Link
             href={href}
             hidden={hidden}
-            className="rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100">
-            <LinkLabel label={label} pendingLabel={pendingLabel} />
+            className={className ?? "rounded-lg bg-white px-6 py-3 font-semibold text-blue-900 hover:bg-blue-100"}>
+            <LinkLabel label={label} pendingLabel={pendingLabel ?? label} />
         </Link>
     );
 }

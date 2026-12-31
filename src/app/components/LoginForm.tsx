@@ -50,7 +50,7 @@ export default function LoginForm() {
             >
                 {isPending ? 'Signing in...' : 'Sign In'}
             </button><br />
-            <Link href="/update-password">Forgot password?</Link>
+            <Link href="/password-reset">Forgot password?</Link>
         </form>
     );
 }

@@ -11,6 +11,7 @@ export async function GET(request: Request) {
     // Trade the one-time code for a real session (stored in cookies)
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      // TODO: replace this with a copy of server action loggedInRedirect() [using ${origin} and such]
       return NextResponse.redirect(`${origin}/status`);
     }
     else {

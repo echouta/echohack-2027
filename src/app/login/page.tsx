@@ -3,7 +3,7 @@ import Link from 'next/link'
 import LoginForm from "@/app/components/LoginForm";
 import GithubAuthButton from "../components/GithubAuthButton";
 import GoogleAuthButton from "../components/GoogleAuthButton";
-
+import { connection } from "next/server";
 /*
   TODO: Use query strings for hackers, mentors, and volunteers
   Don't worry too much about admins; those will be predetermined by us organizers
@@ -13,6 +13,7 @@ import GoogleAuthButton from "../components/GoogleAuthButton";
 export const instant = false // allow blocking route
 
 export default async function LoginPage() {
+  await connection()
   await loggedInRedirect()
 
   return (

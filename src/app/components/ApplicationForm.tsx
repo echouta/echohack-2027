@@ -147,7 +147,7 @@ export default function ApplicationForm() {
             <label>Anything else you want us to know? (Optional)</label><br />
             <textarea name="additional_info" className="bg-white text-black p-1" placeholder="Max 500 characters." defaultValue={state?.additional_info} maxLength={500}></textarea> <br />
 
-            <label>ECHOHack cares greatly about the experience of our hackers. In a few words, what do you hope most to gain out of this event? (Optional)</label><br />
+            <label>Providing a memorable, fun and rewarding experience at ECHO-HACK is our top priority. What do you hope to gain from participating as a hacker at ECHO-HACK? How can we ensure a pleasant experience for you?(Optional)</label><br />
             <textarea name="anticipation" className="bg-white text-black p-1" placeholder="Max 250 characters." defaultValue={state?.anticipation} maxLength={250}></textarea> <br />
 
             <label>T-Shirt Size</label><br />
@@ -160,7 +160,7 @@ export default function ApplicationForm() {
                 <option value="XL">XL</option>
             </select> <br />
 
-            <label>Food Allergies & Dietary Restrictions</label><br />
+            <label>Please describe any dietary restrictions or allergies that apply to you.</label><br />
             <textarea name="dietary_restrictions" className="bg-white text-black p-1" placeholder="Max 250 characters. Leave blank if none." defaultValue={state?.dietary_restrictions} maxLength={250}></textarea> <br />
 
             <div>
@@ -170,7 +170,7 @@ export default function ApplicationForm() {
             </div> <br />
 
             <input type="checkbox" name="publication_permission" defaultChecked={state?.application_share_consent} required></input> <label>
-                I grant permission for ECHOHack to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHOHack 2027 for promotional and media purposes,
+                I grant permission for ECHO-HACK to use my name, likeness, voice, and any photographs, video recordings, or audio recordings taken during ECHO-HACK 2027 for promotional and media purposes,
                 including but not limited to publications, websites, social media, and press releases.
             </label><br />
 
